@@ -450,6 +450,25 @@ body[data-view="cover"] #view-cover{display:block}
 .cv-foot .r{display:inline-flex;align-items:center;gap:7px}
 .cv-foot .r i{width:4px;height:4px;border-radius:50%;background:var(--teal-bright);display:block}
 </style>
+<style id="responsive-fix">
+html,body{min-height:100%!important}
+.page,.sp-page,.header-frame,.cv-page{width:100%!important;max-width:none!important}
+.page,.sp-page{min-height:100vh!important}
+@media (max-width:1500px){
+  .bz-foot{flex-wrap:wrap;min-width:0}
+  .bz-note{white-space:normal;max-width:100%}
+  .tk-body{gap:10px}
+  .tk-mapcol{width:122px;padding-left:8px}
+  .tk-mapcol .peru-svg{width:112px}
+  .tk-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .tk-kpi .l{white-space:normal;line-height:1.15}
+  .tk-kpi .s{white-space:normal}
+  .sp-route{flex-wrap:wrap}
+  .sp-topline{white-space:normal}
+  .cv-top{flex-wrap:wrap;gap:10px}
+  .cv-top-r{flex-wrap:wrap;justify-content:flex-end}
+}
+</style>
 </head>
 <body data-view="main">
 
