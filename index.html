@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1600">
-<title>Latin SmartHealth · Versión empresarial (concepto visual)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='11' fill='%23071A33'/%3E%3Ccircle cx='22' cy='22' r='12.4' fill='none' stroke='%233E7BFF' stroke-width='2.4'/%3E%3Cpath d='M9.6 22h6.1l2.5-5.6 4.3 11.1 2.8-5.5h9.1' fill='none' stroke='%232DE2CC' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="description" content="Latin SmartHealth: concepto visual de inteligencia sanitaria territorial para Latinoamérica. Solo Perú cuenta con datos reales del piloto v29; Colombia está en integración y el resto de la región en hoja de ruta.">
+<title>Latin SmartHealth · Inteligencia sanitaria para Latinoamérica</title>
 <style>
 /* ==========================================================================
    Latin SmartHealth · Versión empresarial (boceto visual standalone)
@@ -469,6 +471,189 @@ html,body{min-height:100%!important}
   .cv-top-r{flex-wrap:wrap;justify-content:flex-end}
 }
 </style>
+<style id="interactive-css">
+/* ==========================================================================
+   Latin SmartHealth · capa interactiva (sitio corporativo)
+   - Navegación, CTAs, modales accesibles, cobertura de países, ES/EN
+   - Solo Perú tiene datos reales v29; Colombia en integración; resto hoja de ruta
+   ========================================================================== */
+button{font-family:inherit}
+.btn{cursor:pointer;-webkit-appearance:none;appearance:none;text-decoration:none;transition:filter .15s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease}
+a.btn{display:inline-flex}
+.btn:hover{filter:brightness(1.03)}
+.btn-primary:hover{box-shadow:0 12px 24px -8px rgba(31,94,255,.72), inset 0 1px 0 rgba(255,255,255,.24)}
+.btn-ghost:hover{border-color:#B9C8DC;background:#F8FAFD}
+.btn:active{transform:translateY(1px)}
+.btn-dl{color:var(--ink)}
+.btn-dl svg{color:var(--cobalt)}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.btn:focus-visible{outline:3px solid rgba(31,94,255,.6);outline-offset:2px}
+.hchip:focus-visible,.cl-item:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px var(--cobalt)}
+.nav-link{transition:color .15s ease}
+.nav-link:hover{color:var(--cobalt)}
+.mod-link{cursor:pointer;transition:color .15s ease}
+.mod-link:hover{color:var(--cobalt-2);text-decoration:underline;text-underline-offset:3px}
+#plataforma,#cobertura,#evidencia,#impacto,#contacto{scroll-margin-top:16px}
+
+/* Chips y leyenda de cobertura clicables */
+.hchip{cursor:pointer;-webkit-appearance:none;appearance:none;font-family:inherit;transition:transform .15s ease, box-shadow .15s ease}
+.hchip:hover{transform:translateY(-1px);box-shadow:0 8px 16px -10px rgba(7,20,38,.38)}
+.hchip:active{transform:translateY(0)}
+.hchip.is-selected{box-shadow:0 0 0 2px #fff, 0 0 0 4px var(--cobalt)}
+.hchip.live.is-selected{box-shadow:0 0 0 2px #fff, 0 0 0 4px #0FA99A}
+.hchip.next.is-selected{box-shadow:0 0 0 2px #fff, 0 0 0 4px var(--gold)}
+.hchip.road.is-selected{box-shadow:0 0 0 2px #fff, 0 0 0 4px #6F86A8}
+.cl-item{-webkit-appearance:none;appearance:none;background:transparent;border:0;margin:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;border-radius:8px;transition:opacity .15s ease}
+.cl-item:hover b{text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(255,255,255,.45)}
+.cl-item.is-selected{outline:2px solid rgba(127,233,220,.9);outline-offset:3px}
+.cl-item.next.is-selected{outline-color:rgba(240,197,126,.92)}
+.cl-item.road.is-selected{outline-color:rgba(180,198,225,.72)}
+
+/* Toggle de idioma en portada/cover */
+button.cv-chip{font-family:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;transition:border-color .15s,background .15s}
+button.cv-chip:hover{border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.1)}
+
+/* Mapa LatAm interactivo */
+.latam-svg .lm-peru,.latam-svg .lm-colombia,.latam-svg .lm-land path{cursor:pointer;transition:filter .18s ease, opacity .18s ease}
+.latam-svg .lm-land path:hover{fill:#1D416E}
+.latam-svg .lm-peru:hover,.latam-svg .lm-colombia:hover{filter:brightness(1.09)}
+.latam-svg .lm-peru.is-map-selected{stroke:#FFFFFF;stroke-width:2;filter:drop-shadow(0 0 7px rgba(45,226,204,.85))}
+.latam-svg .lm-colombia.is-map-selected{stroke:#FFFFFF;stroke-width:2;filter:drop-shadow(0 0 7px rgba(232,187,108,.9))}
+.latam-svg .lm-land path.is-map-selected{fill:#1E4678;stroke:#9CC4FF;stroke-width:1.5}
+.latam-svg .lm-peru:focus-visible,.latam-svg .lm-colombia:focus-visible{outline:none;filter:drop-shadow(0 0 6px rgba(255,255,255,.95))}
+
+/* Footer con enlaces funcionales */
+.footer .f-links{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;flex:none}
+.footer .fsep{color:rgba(255,255,255,.28)}
+.flink{-webkit-appearance:none;appearance:none;background:none;border:0;padding:0;font:inherit;color:#A6C3EE;cursor:pointer;letter-spacing:inherit;text-decoration:none;white-space:nowrap}
+.flink:hover{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.flink:focus-visible{outline:2px solid #8FB6FF;outline-offset:2px;border-radius:3px}
+
+/* --------------------------------------------------------------------------
+   Sistema de modal accesible (un solo diálogo reutilizable)
+   -------------------------------------------------------------------------- */
+html.modal-open,body.modal-open{overflow:hidden!important}
+.modal-root{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;transition:opacity .16s ease}
+.modal-root.is-open{opacity:1}
+.modal-root[hidden]{display:none}
+.modal-backdrop{position:absolute;inset:0;background:rgba(4,13,27,.66);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.modal-dialog{position:relative;z-index:1;width:min(820px,100%);max-height:calc(100vh - 48px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:18px;border:1px solid rgba(255,255,255,.55);box-shadow:0 34px 90px -24px rgba(4,13,27,.68),0 2px 6px rgba(4,13,27,.12);transform:translateY(10px) scale(.985);transition:transform .18s ease;outline:none}
+.modal-root.is-open .modal-dialog{transform:none}
+.modal-dialog[data-size="sm"]{width:min(620px,100%)}
+.modal-dialog[data-size="md"]{width:min(700px,100%)}
+.modal-dialog[data-size="lg"]{width:min(840px,100%)}
+#modalBody{display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden}
+.m-head{flex:none;padding:19px 24px 14px;border-bottom:1px solid #EDF1F6;display:flex;align-items:flex-start;gap:14px;background:linear-gradient(180deg,#FFFFFF 0%,#FBFCFE 100%)}
+.m-head-txt{flex:1;min-width:0}
+.m-kicker{font-size:9.4px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--cobalt);line-height:1.25}
+.m-title{font-size:22px;font-weight:700;letter-spacing:-.55px;color:var(--ink);line-height:1.16;margin-top:4px}
+.m-desc{font-size:11.4px;color:#586A82;line-height:1.5;margin-top:5px;max-width:640px}
+.modal-x{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid #DCE5F0;background:#fff;color:#33475F;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,border-color .15s,color .15s;-webkit-appearance:none;appearance:none;padding:0}
+.modal-x:hover{background:#F2F5FA;border-color:#C2CFE2;color:var(--ink)}
+.modal-x svg{width:15px;height:15px;display:block}
+.m-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:15px 24px 6px;scrollbar-width:thin}
+.m-foot{flex:none;padding:11px 24px 14px;border-top:1px solid #EDF1F6;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;background:#FBFCFE}
+.m-foot .m-foot-l{margin-right:auto;font-size:9.6px;color:#7C8BA0;line-height:1.4}
+.m-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;padding:9px 14px;font-size:11px;font-weight:700;font-family:inherit;cursor:pointer;border:1px solid transparent;text-decoration:none;white-space:nowrap;letter-spacing:.1px;line-height:1.2;-webkit-appearance:none;appearance:none;transition:filter .15s,background .15s,border-color .15s}
+.m-btn svg{width:13px;height:13px;display:block;flex:none}
+.m-btn-primary{background:linear-gradient(180deg,#2C6CFF 0%,#1B54E3 100%);color:#fff;box-shadow:0 8px 16px -8px rgba(31,94,255,.6),inset 0 1px 0 rgba(255,255,255,.2)}
+.m-btn-primary:hover{filter:brightness(1.05)}
+.m-btn-ghost{background:#fff;border-color:#D3DDEC;color:var(--ink)}
+.m-btn-ghost:hover{background:#F5F8FC;border-color:#BCCBE0}
+.m-btn-quiet{background:transparent;color:#4A5C75}
+.m-btn-quiet:hover{background:#EEF2F8;color:var(--ink)}
+.m-btn:active{transform:translateY(1px)}
+
+/* Contenido de modales */
+.m-notice{display:flex;gap:9px;align-items:flex-start;background:#FFF8E9;border:1px solid #F0D9AE;color:#6F4A0E;border-radius:10px;padding:9px 11px;font-size:10.5px;line-height:1.46;margin-bottom:12px}
+.m-notice.info{background:#F2F7FF;border-color:#CFE0F5;color:#334A68}
+.m-notice.warn{background:#FDF0EB;border-color:#F2C8B8;color:#8E3A1E}
+.m-notice svg{width:15px;height:15px;flex:none;margin-top:1px;display:block}
+.m-notice b{font-weight:700;color:inherit}
+.m-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 12px}
+.m-grid.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.m-stat{background:#F7F9FC;border:1px solid #E6ECF4;border-radius:10px;padding:9px 10px;min-width:0}
+.m-stat .v{font-size:18px;font-weight:700;color:var(--ink);line-height:1.12;letter-spacing:-.3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.m-stat .l{font-size:9.6px;color:#5E6F86;line-height:1.38;margin-top:3px}
+.m-sec{font-size:9.3px;font-weight:700;letter-spacing:.85px;text-transform:uppercase;color:#687990;margin:13px 0 5px}
+.m-sec:first-child{margin-top:0}
+.m-table{width:100%;border-collapse:separate;border-spacing:0;font-size:10.6px;border:1px solid #E4EAF3;border-radius:10px;overflow:hidden}
+.m-table th{background:#F4F7FB;color:#60718A;font-size:9px;font-weight:700;letter-spacing:.55px;text-transform:uppercase;text-align:left;padding:7px 10px;border-bottom:1px solid #E4EAF3;white-space:nowrap}
+.m-table td{padding:7px 10px;border-bottom:1px solid #EEF2F7;color:#2E4058;vertical-align:top;line-height:1.4}
+.m-table tr:last-child td{border-bottom:0}
+.m-table .r{text-align:right;font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.m-note{font-size:9.7px;color:#7C8BA0;line-height:1.48;margin-top:8px}
+.m-note b{color:#566780}
+.m-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.m-tag{font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:999px;border:1px solid #DCE5F0;background:#F7F9FC;color:#42546D;white-space:nowrap;line-height:1.35}
+
+/* Modal de país */
+.ct-hero{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ct-badge{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;padding:5px 10px;border-radius:999px;line-height:1.3;white-space:nowrap}
+.ct-badge i{width:6px;height:6px;border-radius:50%;display:block;flex:none}
+.ct-badge.live{background:var(--teal-soft);border:1px solid var(--teal-line);color:#0B6E63}
+.ct-badge.live i{background:#0FA99A}
+.ct-badge.next{background:var(--gold-soft);border:1px dashed #DDB878;color:var(--gold-ink)}
+.ct-badge.next i{background:var(--gold)}
+.ct-badge.road{background:#F1F5FA;border:1px dashed #C8D3E2;color:#52627A}
+.ct-badge.road i{background:#8C9BB0}
+.ct-lead{font-size:11.2px;color:#4B5D75;line-height:1.56;margin-bottom:10px}
+.ct-lead b{color:var(--ink)}
+.ct-steps{display:flex;flex-direction:column;gap:6px;margin-top:4px;counter-reset:ct}
+.ct-step{display:grid;grid-template-columns:19px 1fr;gap:8px;font-size:10.6px;color:#41536C;line-height:1.46}
+.ct-step::before{counter-increment:ct;content:counter(ct);width:19px;height:19px;border-radius:50%;background:var(--ink);color:#fff;font-size:8.6px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.ct-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+.ct-country{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#F7F9FC;border:1px solid #E6ECF4;border-radius:8px;padding:7px 10px;font-size:10.5px;font-weight:700;color:var(--ink);line-height:1.3}
+.ct-country span{font-size:8.8px;font-weight:700;color:#687990;letter-spacing:.25px;white-space:nowrap}
+
+/* Formulario demo */
+.demo-form{display:grid;grid-template-columns:1fr 1fr;gap:11px 12px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field.full{grid-column:1 / -1}
+.field label{font-size:10px;font-weight:700;color:#3E5068;letter-spacing:.15px;line-height:1.3}
+.field label .req{color:#C0492B;margin-left:2px}
+.field label .opt{color:#8493A8;font-weight:400}
+.field input,.field select,.field textarea{font-family:inherit;font-size:12px;color:var(--ink);background:#fff;border:1px solid #D5DFEC;border-radius:9px;padding:9px 10px;width:100%;outline:none;line-height:1.35;transition:border-color .15s ease, box-shadow .15s ease}
+.field select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B7C93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:30px}
+.field textarea{resize:vertical;min-height:76px}
+.field input::placeholder,.field textarea::placeholder{color:#9AA7B8}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(31,94,255,.15)}
+.field input[aria-invalid="true"],.field select[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:#D9532B;box-shadow:0 0 0 3px rgba(217,83,43,.13)}
+.field .err{font-size:9.5px;color:#B43F1F;line-height:1.35}
+.field .err:empty{display:none}
+.form-err{grid-column:1 / -1;display:none;background:#FDF0EB;border:1px solid #F2C8B8;color:#8E3A1E;border-radius:9px;padding:8px 10px;font-size:10.3px;line-height:1.42}
+.form-err.show{display:block}
+.ok-banner{display:flex;gap:10px;align-items:flex-start;background:#EEF8F2;border:1px solid #BFE2CE;border-radius:11px;padding:11px 12px;margin-bottom:11px}
+.ok-banner .ic{width:24px;height:24px;border-radius:50%;background:#1F8A5B;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.ok-banner .ic svg{width:13px;height:13px;display:block}
+.ok-banner b{display:block;font-size:12.6px;color:#145C3C;line-height:1.25}
+.ok-banner span{display:block;font-size:10.4px;color:#2D5C48;line-height:1.48;margin-top:3px}
+.ok-summary{background:#F7F9FC;border:1px solid #E4EAF3;border-radius:10px;padding:10px 12px;font-size:10.6px;line-height:1.55;color:#2E4058;white-space:pre-wrap;word-break:break-word;max-height:196px;overflow:auto;margin:0;font-family:inherit}
+.ok-contacts{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);z-index:3000;background:#071A33;color:#fff;font-size:11px;font-weight:700;padding:10px 14px;border-radius:10px;box-shadow:0 16px 36px -12px rgba(4,13,27,.6),inset 0 1px 0 rgba(255,255,255,.12);opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease;max-width:min(540px,calc(100vw - 32px));text-align:center;line-height:1.4;letter-spacing:.1px}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1500px){
+  .footer{gap:12px}
+  .footer .f-links{gap:6px}
+  .m-head{padding:17px 20px 12px}
+  .m-scroll{padding:14px 20px 6px}
+  .m-foot{padding:10px 20px 13px}
+}
+@media (max-width:760px){
+  .demo-form{grid-template-columns:1fr}
+  .m-grid{grid-template-columns:1fr 1fr}
+  .m-grid.cols4{grid-template-columns:1fr 1fr}
+  .ct-list{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion: reduce){
+  .modal-root,.modal-dialog,.toast,.hchip,.btn{transition:none!important}
+  html{scroll-behavior:auto!important}
+}
+
+</style>
 </head>
 <body data-view="main">
 
@@ -498,17 +683,17 @@ html,body{min-height:100%!important}
       </div>
     </div>
     <div class="nav-links">
-      <a class="nav-link active" href="#">Plataforma</a>
-      <a class="nav-link" href="#">Cobertura</a>
-      <a class="nav-link" href="#">Impacto</a>
-      <a class="nav-link" href="#">Evidencia</a>
-      <a class="nav-link" href="#">Contacto</a>
+      <a class="nav-link active" href="#plataforma" data-nav="plataforma">Plataforma</a>
+      <a class="nav-link" href="#cobertura" data-nav="cobertura">Cobertura</a>
+      <a class="nav-link" href="#impacto" data-nav="impacto">Impacto</a>
+      <a class="nav-link" href="#evidencia" data-nav="evidencia">Evidencia</a>
+      <a class="nav-link" href="#contacto" data-nav="contacto">Contacto</a>
     </div>
     <div class="nav-right">
-      <span class="lang"><span class="on">ES</span><span class="off">EN</span></span>
-      <span class="btn btn-primary">Solicitar demo
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </span>
+      <button type="button" class="lang" aria-label="Cambiar idioma / Switch language"><span class="on">ES</span><span class="off">EN</span></button>
+      <button type="button" class="btn btn-primary" data-open="demo">Solicitar demo
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
     </div>
   </nav>
 
@@ -518,20 +703,21 @@ html,body{min-height:100%!important}
       <h1>Inteligencia sanitaria<br>para toda <span class="grad">Latinoamérica</span></h1>
       <p class="hero-sub">De datos fragmentados a decisiones que salvan vidas. Integramos salud, ambiente y territorio con analítica avanzada e IA para que <b>gobiernos, aseguradoras y organismos regionales</b> prioricen donde más importa.</p>
       <div class="hero-cta">
-        <span class="btn btn-primary">Conocer la plataforma
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </span>
-        <span class="btn btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Ver evidencia del piloto</span>
+        <a class="btn btn-primary" href="#plataforma" data-scroll="plataforma">Conocer la plataforma
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <button type="button" class="btn btn-ghost" data-open="evidencia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Ver evidencia del piloto</button>
+        <a class="btn btn-ghost btn-dl" href="boceto_startup_latam_empresarial.png" download="Latin-SmartHealth-one-pager.png" data-download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg>Descargar one-pager</a>
       </div>
       <div class="hero-chips">
-        <span class="hchip live"><i></i>Perú · piloto real v29</span>
-        <span class="hchip next"><i></i>Colombia · en integración</span>
-        <span class="hchip road"><i></i>LatAm · hoja de ruta</span>
+        <button type="button" class="hchip live" data-country="peru"><i></i>Perú · piloto real v29</button>
+        <button type="button" class="hchip next" data-country="colombia"><i></i>Colombia · en integración</button>
+        <button type="button" class="hchip road" data-country="roadmap"><i></i>LatAm · hoja de ruta</button>
       </div>
       <div class="hero-src"><b>Fuentes oficiales del piloto Perú</b> MINSA<span class="sdot"></span>SINADEF<span class="sdot"></span>INEI<span class="sdot"></span>OEFA<span class="sdot"></span>SENAMHI</div>
     </div>
 
-    <aside class="cov-card">
+    <aside class="cov-card" id="cobertura">
       <div class="cov-head">
         <div>
           <div class="cov-eyebrow">Cobertura regional · LatAm</div>
@@ -580,18 +766,18 @@ html,body{min-height:100%!important}
 </svg>
         </div>
         <div class="cov-legend">
-          <div class="cl-item live">
+          <button type="button" class="cl-item live" data-country="peru">
             <i class="cl-dot"></i>
             <div><b>Perú</b><span>Piloto real · v29</span><em>25 departamentos · 3 600 celdas<br>2014–2025 · sin imputación</em></div>
-          </div>
-          <div class="cl-item next">
+          </button>
+          <button type="button" class="cl-item next" data-country="colombia">
             <i class="cl-dot"></i>
             <div><b>Colombia</b><span>En integración</span><em>Sin datos cargados aún<br>Próximo hito de integración</em></div>
-          </div>
-          <div class="cl-item road">
+          </button>
+          <button type="button" class="cl-item road" data-country="roadmap">
             <i class="cl-dot"></i>
             <div><b>México · Chile · Argentina · Brasil · Ecuador · Bolivia y resto</b><span>Hoja de ruta</span><em>Sin datos cargados ni cifras<br>Expansión regional planificada</em></div>
-          </div>
+          </button>
         </div>
       </div>
       <div class="cov-foot">Cobertura real solo en Perú; el resto de los países no tiene cifras cargadas ni simuladas.</div>
@@ -599,15 +785,15 @@ html,body{min-height:100%!important}
   </header>
 
   <main class="main">
-    <section class="modules">
+    <section class="modules" id="plataforma">
       <div class="mod-head">
         <div>
           <div class="mod-eyebrow">Plataforma enterprise</div>
           <div class="mod-title">Cinco módulos, una sola columna de decisión</div>
         </div>
-        <span class="mod-link">Explorar la plataforma
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </span>
+        <a class="mod-link" href="#plataforma" data-scroll="plataforma">Explorar la plataforma
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
       </div>
       <div class="mod-grid">
         <div class="mod">
@@ -639,7 +825,7 @@ html,body{min-height:100%!important}
     </section>
 
     <section class="bottom">
-      <article class="traction">
+      <article class="traction" id="evidencia">
         <div class="tk-head">
           <div>
             <div class="tk-eyebrow">Tracción real · Piloto Perú v29</div>
@@ -712,7 +898,7 @@ html,body{min-height:100%!important}
         </div>
       </article>
 
-      <article class="biz">
+      <article class="biz" id="impacto">
         <div class="bz-head">
           <div>
             <div class="bz-eyebrow">Fase creación de empresas · propuesta de valor</div>
@@ -756,8 +942,15 @@ html,body{min-height:100%!important}
     </section>
   </main>
 
-  <footer class="footer">
-    <span><b>Latin SmartHealth</b> · Concepto visual para Hackathon Latin SmartHealth 2026 (fase creación de empresas) · No es una oferta ni compromiso comercial.</span>
+  <footer class="footer" id="contacto">
+    <span><b>Latin SmartHealth</b> · Concepto visual · Hackathon Latin SmartHealth 2026 · No es una oferta ni compromiso comercial.</span>
+    <span class="f-links">
+      <button type="button" class="flink" data-open="demo">Contacto</button>
+      <span class="fsep">·</span>
+      <button type="button" class="flink" data-open="aviso">Aviso de concepto</button>
+      <span class="fsep">·</span>
+      <a class="flink" href="boceto_startup_latam_empresarial.png" download="Latin-SmartHealth-one-pager.png" data-download>Descargar one-pager</a>
+    </span>
     <span class="f-r"><i class="f-dot"></i>Datos reales: solo piloto Perú v29 · Colombia en integración · resto de LatAm en hoja de ruta · sin datos simulados</span>
   </footer>
 </div>
@@ -787,17 +980,17 @@ html,body{min-height:100%!important}
       </div>
     </div>
     <div class="nav-links">
-      <a class="nav-link active" href="#">Plataforma</a>
-      <a class="nav-link" href="#">Cobertura</a>
-      <a class="nav-link" href="#">Impacto</a>
-      <a class="nav-link" href="#">Evidencia</a>
-      <a class="nav-link" href="#">Contacto</a>
+      <a class="nav-link active" href="#plataforma" data-nav="plataforma">Plataforma</a>
+      <a class="nav-link" href="#cobertura" data-nav="cobertura">Cobertura</a>
+      <a class="nav-link" href="#impacto" data-nav="impacto">Impacto</a>
+      <a class="nav-link" href="#evidencia" data-nav="evidencia">Evidencia</a>
+      <a class="nav-link" href="#contacto" data-nav="contacto">Contacto</a>
     </div>
     <div class="nav-right">
-      <span class="lang"><span class="on">ES</span><span class="off">EN</span></span>
-      <span class="btn btn-primary">Solicitar demo
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </span>
+      <button type="button" class="lang" aria-label="Cambiar idioma / Switch language"><span class="on">ES</span><span class="off">EN</span></button>
+      <button type="button" class="btn btn-primary" data-open="demo">Solicitar demo
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
     </div>
   </nav>
   <header class="hero">
@@ -806,15 +999,16 @@ html,body{min-height:100%!important}
       <h1>Inteligencia sanitaria<br>para toda <span class="grad">Latinoamérica</span></h1>
       <p class="hero-sub">De datos fragmentados a decisiones que salvan vidas. Integramos salud, ambiente y territorio con analítica avanzada e IA para que <b>gobiernos, aseguradoras y organismos regionales</b> prioricen donde más importa.</p>
       <div class="hero-cta">
-        <span class="btn btn-primary">Conocer la plataforma
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </span>
-        <span class="btn btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Ver evidencia del piloto</span>
+        <a class="btn btn-primary" href="#plataforma" data-scroll="plataforma">Conocer la plataforma
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <button type="button" class="btn btn-ghost" data-open="evidencia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Ver evidencia del piloto</button>
+        <a class="btn btn-ghost btn-dl" href="boceto_startup_latam_empresarial.png" download="Latin-SmartHealth-one-pager.png" data-download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg>Descargar one-pager</a>
       </div>
       <div class="hero-chips">
-        <span class="hchip live"><i></i>Perú · piloto real v29</span>
-        <span class="hchip next"><i></i>Colombia · en integración</span>
-        <span class="hchip road"><i></i>LatAm · hoja de ruta</span>
+        <button type="button" class="hchip live" data-country="peru"><i></i>Perú · piloto real v29</button>
+        <button type="button" class="hchip next" data-country="colombia"><i></i>Colombia · en integración</button>
+        <button type="button" class="hchip road" data-country="roadmap"><i></i>LatAm · hoja de ruta</button>
       </div>
       <div class="hero-src"><b>Fuentes oficiales del piloto Perú</b> MINSA<span class="sdot"></span>SINADEF<span class="sdot"></span>INEI<span class="sdot"></span>OEFA<span class="sdot"></span>SENAMHI</div>
     </div>
@@ -867,18 +1061,18 @@ html,body{min-height:100%!important}
 </svg>
         </div>
         <div class="cov-legend">
-          <div class="cl-item live">
+          <button type="button" class="cl-item live" data-country="peru">
             <i class="cl-dot"></i>
             <div><b>Perú</b><span>Piloto real · v29</span><em>25 departamentos · 3 600 celdas<br>2014–2025 · sin imputación</em></div>
-          </div>
-          <div class="cl-item next">
+          </button>
+          <button type="button" class="cl-item next" data-country="colombia">
             <i class="cl-dot"></i>
             <div><b>Colombia</b><span>En integración</span><em>Sin datos cargados aún<br>Próximo hito de integración</em></div>
-          </div>
-          <div class="cl-item road">
+          </button>
+          <button type="button" class="cl-item road" data-country="roadmap">
             <i class="cl-dot"></i>
             <div><b>México · Chile · Argentina · Brasil · Ecuador · Bolivia y resto</b><span>Hoja de ruta</span><em>Sin datos cargados ni cifras<br>Expansión regional planificada</em></div>
-          </div>
+          </button>
         </div>
       </div>
       <div class="cov-foot">Cobertura real solo en Perú; el resto de los países no tiene cifras cargadas ni simuladas.</div>
@@ -1147,7 +1341,7 @@ html,body{min-height:100%!important}
       </div>
       <div class="cv-top-r">
         <span class="cv-chip"><i></i>Hackathon Latin SmartHealth 2026 · Fase creación de empresas</span>
-        <span class="cv-chip"><i class="teal"></i>ES / EN</span>
+        <button type="button" class="cv-chip" data-lang-toggle><i class="teal"></i>ES / EN</button>
       </div>
     </div>
 
@@ -1229,13 +1423,1096 @@ html,body{min-height:100%!important}
 </div>
 </section>
 
+<!-- MODAL + TOAST -->
+<div class="modal-root" id="modalRoot" hidden>
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-dialog" id="modalDialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc" tabindex="-1">
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
 <script>
-(function(){
-  var v = 'main';
-  try { v = new URLSearchParams(location.search).get('vista') || 'main'; } catch(e){}
-  if (['main','header','startup','cover'].indexOf(v) < 0) v = 'main';
-  document.body.setAttribute('data-view', v);
+/* ==========================================================================
+   Latin SmartHealth · interactividad del sitio (sin dependencias externas)
+   - Navegación con scroll suave y enlace activo
+   - Modales accesibles: evidencia, demo (formulario local), cobertura, aviso
+   - Cobertura LatAm clicable (chips, leyenda y mapa SVG)
+   - ES / EN con diccionario estático + UI dinámica; persiste en ?lang= y storage
+   - Solo Perú tiene datos reales v29; Colombia en integración; resto hoja de ruta
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  /* ---------- Vista activa (?vista=) ---------- */
+  var VIEWS = ['main', 'header', 'startup', 'cover'];
+  var params = new URLSearchParams(location.search);
+  var currentView = params.get('vista') || 'main';
+  if (VIEWS.indexOf(currentView) < 0) currentView = 'main';
+  document.body.setAttribute('data-view', currentView);
+
+  /* ---------- Diccionario estático ES → EN (nodos de texto de las vistas) ---------- */
+  var EN = {
+  "HACKATHON LATIN SMARTHEALTH 2026": "LATIN SMARTHEALTH HACKATHON 2026",
+  "Fase de creación de empresas": "Company creation phase",
+  "Concepto visual para jurado e inversores": "Visual concept for judges and investors",
+  "Datos reales: solo piloto Perú v29": "Real data: Peru pilot v29 only",
+  "Inteligencia sanitaria para Latinoamérica": "Health intelligence for Latin America",
+  "Plataforma": "Platform",
+  "Cobertura": "Coverage",
+  "Impacto": "Impact",
+  "Evidencia": "Evidence",
+  "Contacto": "Contact",
+  "Solicitar demo": "Request a demo",
+  "Latin SmartHealth · Latinoamérica": "Latin SmartHealth · Latin America",
+  "Inteligencia sanitaria": "Health intelligence",
+  "para toda": "for all of",
+  "Latinoamérica": "Latin America",
+  "De datos fragmentados a decisiones que salvan vidas. Integramos salud, ambiente y territorio con analítica avanzada e IA para que": "From fragmented data to decisions that save lives. We integrate health, environment and territory with advanced analytics and AI so that",
+  "gobiernos, aseguradoras y organismos regionales": "governments, insurers and regional organizations",
+  "prioricen donde más importa.": "prioritize where it matters most.",
+  "Conocer la plataforma": "Discover the platform",
+  "Ver evidencia del piloto": "View pilot evidence",
+  "Descargar one-pager": "Download one-pager",
+  "Descargar one-pager (PNG)": "Download one-pager (PNG)",
+  "Perú · piloto real v29": "Peru · real pilot v29",
+  "Colombia · en integración": "Colombia · in integration",
+  "LatAm · hoja de ruta": "LatAm · roadmap",
+  "Fuentes oficiales del piloto Perú": "Official sources of the Peru pilot",
+  "Cobertura regional · LatAm": "Regional coverage · LatAm",
+  "Una plataforma, toda la región": "One platform, the whole region",
+  "Mapa de expansión": "Expansion map",
+  "Perú": "Peru",
+  "Piloto real · v29": "Real pilot · v29",
+  "25 departamentos · 3 600 celdas": "25 departments · 3 600 cells",
+  "2014–2025 · sin imputación": "2014–2025 · no imputation",
+  "En integración": "In integration",
+  "Sin datos cargados aún": "No data loaded yet",
+  "Próximo hito de integración": "Next integration milestone",
+  "México · Chile · Argentina · Brasil · Ecuador · Bolivia y resto": "Mexico · Chile · Argentina · Brazil · Ecuador · Bolivia and the rest",
+  "Hoja de ruta": "Roadmap",
+  "Sin datos cargados ni cifras": "No data or figures loaded",
+  "Expansión regional planificada": "Planned regional expansion",
+  "Cobertura real solo en Perú; el resto de los países no tiene cifras cargadas ni simuladas.": "Real coverage only in Peru; the rest of the countries have no loaded or simulated figures.",
+  "Plataforma enterprise": "Enterprise platform",
+  "Cinco módulos, una sola columna de decisión": "Five modules, one decision backbone",
+  "Explorar la plataforma": "Explore the platform",
+  "Integración de datos": "Data integration",
+  "Conectores y armonización de fuentes oficiales de salud, ambiente y territorio.": "Connectors and harmonization of official health, environment and territory sources.",
+  "Índice de riesgo": "Risk index",
+  "Índice integrador y brechas territoriales por país, departamento y mes.": "Composite index and territorial gaps by country, department and month.",
+  "Analítica predictiva": "Predictive analytics",
+  "Modelos con validación temporal y métricas auditables (AUC, sensibilidad).": "Models with temporal validation and auditable metrics (AUC, sensitivity).",
+  "Sala de decisión": "Decision room",
+  "Mapas, rankings y escenarios para priorizar territorios y programas.": "Maps, rankings and scenarios to prioritize territories and programs.",
+  "Evidencia y gobernanza": "Evidence & governance",
+  "Evidencia documental, trazabilidad de fuentes y uso responsable de datos.": "Documentary evidence, source traceability and responsible data use.",
+  "Tracción real · Piloto Perú v29": "Real traction · Peru Pilot v29",
+  "Un piloto completo, medible y reproducible": "A complete, measurable, reproducible pilot",
+  "Datos reales v29 · sin imputación": "Real data v29 · no imputation",
+  "Índice integrador": "Composite index",
+  "dic. 2021 · nivel Medio": "Dec. 2021 · Medium level",
+  "de 25": "of 25",
+  "Alerta alta (≥60)": "High alert (≥60)",
+  "dic. 2021 · índice ≥ 60": "Dec. 2021 · index ≥ 60",
+  "AUC persistencia": "Persistence AUC",
+  "600 casos · 2021–2022": "600 cases · 2021–2022",
+  "Celdas integradas": "Integrated cells",
+  "25 dept × 144 meses": "25 dept × 144 months",
+  "Indicadores": "Indicators",
+  "4 componentes · 2014–2025": "4 components · 2014–2025",
+  "Escenarios mecánicos reales · nacional · dic. 2021": "Real mechanical scenarios · national · Dec. 2021",
+  "Índice → escenario · alertas ≥ 60": "Index → scenario · alerts ≥ 60",
+  "PM2.5 −20 %": "PM2.5 −20%",
+  "Pobreza −20 %": "Poverty −20%",
+  "Mortalidad −20 %": "Mortality −20%",
+  "Combinado 20/10/10": "Combined 20/10/10",
+  "Alertas": "Alerts",
+  "Territorios en alerta alta ·": "Territories on high alert ·",
+  "(≥60, dic. 2021)": "(≥60, Dec. 2021)",
+  "8 de 25": "8 of 25",
+  "Cálculo mecánico del índice descriptivo; no es una predicción validada ni una recomendación causal de política.": "Mechanical calculation of the descriptive index; not a validated prediction or a causal policy recommendation.",
+  "Mapa de riesgo · dic. 2021": "Risk map · Dec. 2021",
+  "Bajo <45": "Low <45",
+  "Medio 45–59": "Medium 45–59",
+  "Alto ≥60": "High ≥60",
+  "Brecha 58,2 pts": "Gap 58,2 pts",
+  "Fase creación de empresas · propuesta de valor": "Company creation phase · value proposition",
+  "Modelo B2G / B2B para escalar Latinoamérica": "B2G / B2B model to scale across Latin America",
+  "Modelo propuesto": "Proposed model",
+  "Problema y oportunidad": "Problem & opportunity",
+  "Datos de salud fragmentados y desigualdades territoriales persistentes. En el piloto Perú (dic. 2021),": "Fragmented health data and persistent territorial inequalities. In the Peru pilot (Dec. 2021),",
+  "y": "and",
+  "difieren": "differ by",
+  "Segmentos objetivo · B2G / B2B": "Target segments · B2G / B2B",
+  "Ministerios y secretarías de salud": "Ministries and health secretariats",
+  "Aseguradoras y pagadores": "Insurers and payers",
+  "Organismos multilaterales": "Multilateral organizations",
+  "ONG y fundaciones": "NGOs and foundations",
+  "Impacto:": "Impact:",
+  "priorizar poblaciones vulnerables y riesgos emergentes.": "prioritize vulnerable populations and emerging risks.",
+  "Líneas de ingreso propuestas": "Proposed revenue lines",
+  "Licenciamiento SaaS institucional": "Institutional SaaS licensing",
+  "Suscripción anual al observatorio y sus módulos.": "Annual subscription to the observatory and its modules.",
+  "Analítica y estudios a medida": "Custom analytics and studies",
+  "Proyectos territoriales para pagadores y organismos.": "Territorial projects for payers and organizations.",
+  "Transferencia metodológica": "Methodological transfer",
+  "Capacitación y soporte técnico a equipos locales.": "Training and technical support for local teams.",
+  "Ventaja diferencial": "Differential advantage",
+  "Piloto real v29": "Real pilot v29",
+  "Método auditable": "Auditable method",
+  "Estándar multi‑país": "Multi-country standard",
+  "Foco en desigualdades en salud": "Focus on health inequalities",
+  "Propuesto: sin clientes, ingresos, convenios ni financiamiento confirmados.": "Proposed: no confirmed clients, revenue, agreements or funding.",
+  "· Concepto visual · Hackathon Latin SmartHealth 2026 · No es una oferta ni compromiso comercial.": "· Visual concept · Latin SmartHealth Hackathon 2026 · Not an offer or commercial commitment.",
+  "Aviso de concepto": "Concept notice",
+  "· Concepto visual para Hackathon Latin SmartHealth 2026 (fase creación de empresas) · No es una oferta ni compromiso comercial.": "· Visual concept for the Latin SmartHealth Hackathon 2026 (company creation phase) · Not an offer or commercial commitment.",
+  "Datos reales: solo piloto Perú v29 · Colombia en integración · resto de LatAm en hoja de ruta · sin datos simulados": "Real data: Peru pilot v29 only · Colombia in integration · rest of LatAm on the roadmap · no simulated data",
+
+  "· Fase de creación de empresas": "· Company creation phase",
+  "Company one-pager · Documento de trabajo": "Company one-pager · Working document",
+  "· sin clientes, ingresos ni financiamiento confirmados": "· no confirmed clients, revenue or funding",
+  "Inteligencia sanitaria para toda": "Health intelligence for all of",
+  "Plataforma de datos, analítica e IA para": "Data, analytics and AI platform for",
+  "es el piloto con datos reales v29;": "is the pilot with real data v29;",
+  "está en integración; el resto de": "is in integration; the rest of",
+  ", en hoja de ruta. De datos fragmentados a decisiones que salvan vidas.": ", on the roadmap. From fragmented data to decisions that save lives.",
+  "Tracción real": "Real traction",
+  "Piloto Perú v29": "Peru Pilot v29",
+  "Datos reales · sin imputación": "Real data · no imputation",
+  "Territorios en alerta alta": "Territories on high alert",
+  "índice ≥ 60 · dic. 2021": "index ≥ 60 · Dec. 2021",
+  "AUC de persistencia": "Persistence AUC",
+  "validación 2021–2022 · 600 casos": "validation 2021–2022 · 600 cases",
+  "celdas": "cells",
+  "Base piloto integrada": "Integrated pilot base",
+  "25 dept × 144 meses · 2014–2025": "25 dept × 144 months · 2014–2025",
+  "indicadores": "indicators",
+  "4 componentes del índice": "4 index components",
+  "mortalidad · pobreza · agua · PM2.5": "mortality · poverty · water · PM2.5",
+  "Brecha territorial": "Territorial gap",
+  "Datos fragmentados, desigualdades que se pueden medir": "Fragmented data, inequalities that can be measured",
+  "Datos dispersos": "Scattered data",
+  "Fuentes oficiales de salud, ambiente y territorio con años, escalas y formatos distintos; integrarlos exige método y trazabilidad.": "Official health, environment and territory sources with different years, scales and formats; integrating them requires method and traceability.",
+  "Brechas medibles": "Measurable gaps",
+  "En Perú (dic. 2021), la brecha entre": "In Peru (Dec. 2021), the gap between",
+  "Loreto 80,7": "Loreto 80,7",
+  "Moquegua 22,5": "Moquegua 22,5",
+  "es de": "is",
+  "58,2 puntos": "58,2 points",
+  "en el índice integrador.": "in the composite index.",
+  "Decisión pública sin evidencia oportuna": "Public decisions without timely evidence",
+  "Autoridades y pagadores priorizan con información parcial; faltan indicadores comparables para poblaciones vulnerables y riesgos emergentes.": "Authorities and payers prioritize with partial information; comparable indicators are missing for vulnerable populations and emerging risks.",
+  "Escala regional": "Regional scale",
+  "Un estándar de datos replicable por país para comparar territorios, orientar presupuesto y anticipar riesgos emergentes.": "A replicable data standard per country to compare territories, guide budgets and anticipate emerging risks.",
+  "Oportunidad:": "Opportunity:",
+  "un observatorio regional reutilizable, con gobernanza de datos y enfoque en desigualdades en salud, que escala de un piloto real a nuevos países con el mismo estándar.": "a reusable regional observatory with data governance and a health inequalities focus, scaling from a real pilot to new countries under the same standard.",
+  "Modelo de negocio propuesto": "Proposed business model",
+  "B2G / B2B: instituciones que deciden sobre salud territorial": "B2G / B2B: institutions that make territorial health decisions",
+  "Modelo": "Model",
+  "propuesto": "proposed",
+  "para la fase de creación de empresas; aún sin validación comercial.": "for the company creation phase; not yet commercially validated.",
+  "Segmentos objetivo": "Target segments",
+  "Suscripción anual al observatorio y módulos.": "Annual subscription to the observatory and modules.",
+  "Proyectos territoriales para pagadores.": "Territorial projects for payers.",
+  "Capacitación y soporte a equipos locales.": "Training and support for local teams.",
+  "Informes ejecutivos territoriales": "Territorial executive reports",
+  "Reportes periódicos para comités y directorios.": "Periodic reports for committees and boards.",
+  "Ventaja": "Advantage",
+  "Foco en desigualdades": "Focus on inequalities",
+  "Honestidad comercial:": "Commercial honesty:",
+  "modelo propuesto, sin clientes, ingresos, convenios, alianzas ni financiamiento confirmados.": "proposed model; no confirmed clients, revenue, agreements, alliances or funding.",
+  "Plataforma y producto": "Platform & product",
+  "Un observatorio, cinco módulos, evidencia trazable": "One observatory, five modules, traceable evidence",
+  "Fuentes oficiales de salud, ambiente y territorio armonizadas.": "Harmonized official health, environment and territory sources.",
+  "Índice integrador y brechas por país, departamento y mes.": "Composite index and gaps by country, department and month.",
+  "Validación temporal y métricas auditables (AUC, sensibilidad).": "Temporal validation and auditable metrics (AUC, sensitivity).",
+  "Mapas, rankings y escenarios para priorizar territorios.": "Maps, rankings and scenarios to prioritize territories.",
+  "Evidencia documental, trazabilidad de fuentes y uso responsable.": "Documentary evidence, source traceability and responsible use.",
+  "Entrega actual:": "Current delivery:",
+  "PWA instalable v29 con datos reales de Perú y dashboard reproducible; la expansión LatAm se diseña como plataforma multi‑país.": "Installable PWA v29 with real data from Peru and a reproducible dashboard; LatAm expansion is designed as a multi-country platform.",
+  "Escenarios reales · Perú dic. 2021": "Real scenarios · Peru Dec. 2021",
+  "Escenario mecánico nacional · índice actual 52,5": "National mechanical scenario · current index 52,5",
+  "Territorios en alerta alta:": "Territories on high alert:",
+  "Componentes del índice · percentil 0–100": "Index components · percentile 0–100",
+  "Mayor componente: Mortalidad 68": "Largest component: Mortality 68",
+  "Mortalidad": "Mortality",
+  "Pobreza": "Poverty",
+  "Agua por red": "Piped water",
+  "Lectura:": "Reading:",
+  "cálculo mecánico del índice descriptivo; no es una predicción validada ni una recomendación causal de política.": "mechanical calculation of the descriptive index; not a validated prediction or a causal policy recommendation.",
+  "05 · Cobertura LatAm y hoja de ruta": "05 · LatAm coverage & roadmap",
+  "Perú hoy; Colombia en integración;": "Peru today; Colombia in integration;",
+  "la región en hoja de ruta": "the region on the roadmap",
+  "25 dept · 3 600 celdas": "25 dept · 3 600 cells",
+  "Perú · piloto real": "Peru · real pilot",
+  "Cobertura real solo en Perú; Colombia y el resto de los países no tienen cifras cargadas ni simuladas.": "Real coverage only in Peru; Colombia and the rest of the countries have no loaded or simulated figures.",
+  "Impacto y próximos pasos": "Impact & next steps",
+  "Impacto buscado": "Target impact",
+  "Priorizar": "Prioritize",
+  "territorios y poblaciones vulnerables": "vulnerable territories and populations",
+  "con evidencia comparable.": "with comparable evidence.",
+  "Anticipar": "Anticipate",
+  "riesgos emergentes": "emerging risks",
+  "en salud, ambiente y territorio.": "in health, environment and territory.",
+  "Reducir": "Reduce",
+  "desigualdades en salud": "health inequalities",
+  "con decisiones basadas en datos.": "with data-driven decisions.",
+  "Fortalecer la": "Strengthen",
+  "gobernanza de datos": "data governance",
+  "y la evidencia pública auditable.": "and auditable public evidence.",
+  "Enfoque:": "Focus:",
+  "poblaciones vulnerables, riesgos emergentes y brechas territoriales.": "vulnerable populations, emerging risks and territorial gaps.",
+  "Próximos pasos · hackathon": "Next steps · hackathon",
+  "Validar el piloto Perú": "Validate the Peru pilot",
+  "con autoridades y equipos técnicos.": "with authorities and technical teams.",
+  "Integrar Colombia": "Integrate Colombia",
+  "y homologar el estándar de datos LatAm.": "and standardize LatAm data.",
+  "Definir gobernanza y modelo comercial": "Define governance and business model",
+  "para escalar la región.": "to scale across the region.",
+  "Buscar mentores y socios piloto": "Seek mentors and pilot partners",
+  "en la hackathon; sin alianzas confirmadas.": "at the hackathon; no confirmed alliances.",
+  "Nota:": "Note:",
+  "pasos propuestos; sin clientes, ingresos, convenios ni financiamiento confirmados.": "proposed steps; no confirmed clients, revenue, agreements or funding.",
+  "· Company one-pager · Hackathon Latin SmartHealth 2026 (fase creación de empresas) · Documento de trabajo, no es oferta ni compromiso.": "· Company one-pager · Latin SmartHealth Hackathon 2026 (company creation phase) · Working document, not an offer or commitment.",
+
+  "Hackathon Latin SmartHealth 2026 · Fase creación de empresas": "Latin SmartHealth Hackathon 2026 · Company creation phase",
+  "De datos fragmentados a decisiones que salvan vidas. Integramos salud, ambiente y territorio con analítica avanzada e IA para": "From fragmented data to decisions that save lives. We integrate health, environment and territory with advanced analytics and AI for",
+  "Concepto visual": "Visual concept",
+  "Datos reales solo del piloto Perú v29": "Real data only from the Peru pilot v29",
+  "Colombia en integración": "Colombia in integration",
+  "resto de LatAm en hoja de ruta": "rest of LatAm on the roadmap",
+  "sin datos simulados": "no simulated data",
+  "datos reales": "real data",
+  "departamentos": "departments",
+  "celdas · 2014–2025": "cells · 2014–2025",
+  "índice · dic. 2021": "index · Dec. 2021",
+  "alerta alta ≥ 60": "high alert ≥ 60",
+  "· piloto real v29": "· real pilot v29",
+  "· en integración": "· in integration",
+  "México, Chile, Argentina, Brasil, Ecuador, Bolivia y resto": "Mexico, Chile, Argentina, Brazil, Ecuador, Bolivia and the rest",
+  "· hoja de ruta": "· roadmap",
+  "· Observatorio latinoamericano de riesgo sanitario territorial": "· Latin American territorial health risk observatory",
+  "Datos reales: solo Perú v29 · Sin clientes, ingresos, convenios ni financiamiento confirmados": "Real data: Peru v29 only · No confirmed clients, revenue, agreements or funding",
+
+  "México": "Mexico",
+  "Brasil": "Brazil",
+  "Guayana Francesa": "French Guiana",
+  "Surinam": "Suriname",
+  "Trinidad y Tobago": "Trinidad and Tobago",
+  "República Dominicana": "Dominican Republic",
+  "Haití": "Haiti",
+  "Panamá": "Panama",
+  "Belice": "Belize"
+};
+
+  var TITLES = {
+    es: 'Latin SmartHealth · Inteligencia sanitaria para Latinoamérica',
+    en: 'Latin SmartHealth · Health intelligence for Latin America'
+  };
+
+  /* ---------- Textos de UI dinámica (modales, formulario, toasts, aria) ---------- */
+  var UI = {
+    es: {
+      close: 'Cerrar', cancel: 'Cancelar', okBtn: 'Entendido',
+      download: 'Descargar one-pager (PNG)', backForm: 'Volver al formulario', copy: 'Copiar resumen',
+      evidenceFull: 'Ver evidencia completa', viewRoadmap: 'Ver hoja de ruta LatAm', viewPeru: 'Ver Perú (piloto real)',
+      langSwitch: 'Cambiar idioma / Switch language',
+      toastCopied: 'Resumen copiado al portapapeles.', toastCopyFail: 'No se pudo copiar automáticamente; selecciona el texto del resumen.',
+      toastDownload: 'Descarga iniciada: one-pager (PNG).',
+      'aria.peru': 'Ver detalle de cobertura: Perú, piloto con datos reales v29',
+      'aria.colombia': 'Ver detalle de cobertura: Colombia, en integración',
+      'aria.roadmap': 'Ver detalle de cobertura: países en hoja de ruta',
+      'aria.mapPeru': 'Perú: ver detalle de cobertura',
+      'aria.mapColombia': 'Colombia: ver detalle de cobertura',
+      'aria.latamMap': 'Mapa estilizado de Latinoamérica: Perú piloto real v29, Colombia en integración, resto de países en hoja de ruta',
+      'aria.peruMap': 'Mapa de riesgo territorial del Perú, diciembre 2021, 25 departamentos con dato',
+
+      'ev.kicker': 'Evidencia · Piloto Perú v29',
+      'ev.title': 'Evidencia del piloto Perú',
+      'ev.desc': 'Datos reales del piloto Perú v29 (corte editorial v29). Solo Perú tiene datos cargados en este concepto.',
+      'ev.notice': '<b>Solo Perú tiene datos reales.</b> No hay cifras de Colombia ni del resto de Latinoamérica; no se simulan datos.',
+      'ev.secMetrics': 'Ficha del piloto · datos reales',
+      'ev.metrics': [
+        ['25', 'departamentos'], ['3 600', 'celdas (25 dept × 144 meses)'], ['2014–2025', 'periodo de la base'],
+        ['7', 'indicadores integrados'], ['4', 'componentes del índice'], ['52,5 / 100', 'índice integrador nacional · dic. 2021 (Medio)'],
+        ['8 de 25', 'territorios en alerta alta (≥60) · dic. 2021'], ['0,915', 'AUC de persistencia · 600 casos de prueba'],
+        ['58,2 pts', 'brecha territorial · Loreto 80,7 vs Moquegua 22,5']
+      ],
+      'ev.secVal': 'Validación de persistencia · 2021–2022',
+      'ev.thMetric': 'Métrica', 'ev.thValue': 'Valor',
+      'ev.valRows': [
+        ['AUC-ROC de persistencia', '0,915'], ['Sensibilidad', '0,954'], ['PPV (valor predictivo positivo)', '0,931'],
+        ['Brier score', '0,077'], ['Casos de prueba', '600'], ['Departamentos evaluados', '25']
+      ],
+      'ev.valNote': 'El AUC 0,915 corresponde a la persistencia como referencia de validación temporal; en el piloto, los modelos ambientales no superan esa referencia. No es una predicción clínica.',
+      'ev.secAlerts': 'Territorios en alerta alta · índice ≥ 60 · dic. 2021',
+      'ev.alertNote': '8 de 25 departamentos. Brecha territorial: 58,2 pts entre Loreto (80,7) y Moquegua (22,5).',
+      'ev.secScen': 'Escenarios mecánicos reales · nacional · línea base dic. 2021 (52,5)',
+      'ev.thScen': 'Escenario', 'ev.thIndex': 'Índice', 'ev.thAlerts': 'Alertas ≥ 60',
+      'ev.scenRows': [
+        ['PM2.5 −20 %', '52,5 → 50,2', '8 → 5'], ['Pobreza −20 %', '52,5 → 49,9', '8 → 6'],
+        ['Mortalidad −20 %', '52,5 → 49,0', '8 → 4'], ['Combinado 20/10/10', '52,5 → 47,2', '8 → 3']
+      ],
+      'ev.secComp': 'Componentes del índice · percentil 0–100 · dic. 2021',
+      'ev.compNote': 'Mortalidad 68 · Pobreza 50 · Agua por red 46 · PM2.5 46. Mayor componente: Mortalidad 68.',
+      'ev.sources': 'Fuentes oficiales del piloto Perú: MINSA · SINADEF · INEI · OEFA · SENAMHI. Sin imputación.',
+      'ev.disclaimer': 'Los escenarios son un cálculo mecánico del índice descriptivo: no son una predicción validada ni una recomendación causal de política.',
+      'ev.foot': 'Piloto Perú v29 · datos reales',
+
+      'dm.kicker': 'Contacto · Formulario de demostración',
+      'dm.title': 'Solicitar demo',
+      'dm.desc': 'Cuéntanos sobre tu institución y qué te gustaría explorar. Este formulario forma parte del concepto visual.',
+      'dm.notice': '<b>Formulario de demostración:</b> no se envía a ningún servidor, no guarda datos y no hay un canal de contacto configurado.',
+      'dm.name': 'Nombre y apellido', 'dm.namePh': 'Tu nombre', 'dm.nameErr': 'Ingresa tu nombre (al menos 2 caracteres).',
+      'dm.inst': 'Institución u organización', 'dm.instPh': 'Ministerio, aseguradora, universidad, ONG…', 'dm.instErr': 'Ingresa tu institución u organización.',
+      'dm.email': 'Correo electrónico', 'dm.emailPh': 'nombre@institucion.org', 'dm.emailErr': 'Ingresa tu correo electrónico.', 'dm.emailFmt': 'Ingresa un correo con formato válido (nombre@dominio.com).',
+      'dm.country': 'País', 'dm.countryPh': 'Selecciona un país', 'dm.countryErr': 'Selecciona un país.',
+      'dm.countries': ['Perú', 'Colombia', 'México', 'Chile', 'Argentina', 'Brasil', 'Ecuador', 'Bolivia', 'Otro país de Latinoamérica'],
+      'dm.msg': 'Mensaje', 'dm.opt': '(opcional)', 'dm.msgPh': '¿Qué te gustaría explorar o preguntar?',
+      'dm.errSummary': 'Revisa los campos marcados antes de continuar. Este formulario no envía datos.',
+      'dm.submit': 'Generar resumen (no envía)', 'dm.foot': 'Sin envío real · sin backend',
+
+      'ok.kicker': 'Formulario de demostración · sin envío',
+      'ok.title': 'No se envió nada: esto es una demostración',
+      'ok.bannerB': 'Tu borrador solo existe en esta pantalla',
+      'ok.bannerS': 'Este formulario no tiene backend ni canal de contacto configurado. No se envió ningún correo ni se guardó tu mensaje.',
+      'ok.summaryTitle': 'Resumen de tu borrador',
+      'ok.fName': 'Nombre', 'ok.fInst': 'Institución', 'ok.fEmail': 'Correo', 'ok.fCountry': 'País', 'ok.fMsg': 'Mensaje', 'ok.fEmpty': '(sin mensaje)',
+      'ok.note': 'No hay una dirección de contacto inventada ni un servidor recibiendo estos datos. Puedes copiar el resumen o descargar el one-pager.',
+      'ok.foot': 'Sin envío real · resumen local',
+
+      'ct.kicker': 'Cobertura LatAm · Estado real',
+      'ct.peru.title': 'Perú · piloto con datos reales',
+      'ct.peru.badge': 'Piloto real v29',
+      'ct.peru.lead': 'Único país con datos reales cargados en este concepto: <b>piloto Perú v29</b> (2014–2025, sin imputación).',
+      'ct.peru.metrics': [
+        ['25', 'departamentos'], ['3 600', 'celdas'], ['7', 'indicadores'], ['4', 'componentes'],
+        ['52,5', 'índice dic. 2021'], ['8 de 25', 'alerta alta ≥ 60'], ['0,915', 'AUC persistencia'], ['58,2 pts', 'brecha territorial']
+      ],
+      'ct.peru.note': 'Fuentes oficiales del piloto: MINSA · SINADEF · INEI · OEFA · SENAMHI. Los escenarios son cálculo mecánico del índice descriptivo; no es una predicción clínica ni una recomendación causal.',
+      'ct.col.title': 'Colombia · en integración',
+      'ct.col.badge': 'En integración',
+      'ct.col.lead': 'Colombia está en integración. <b>Sin datos cargados aún.</b>',
+      'ct.col.next': 'Próximo hito de integración',
+      'ct.col.steps': [
+        'Integrar fuentes oficiales de salud y territorio.',
+        'Homologar el estándar de datos y validar el índice.',
+        'Publicar indicadores solo cuando la integración esté completa.'
+      ],
+      'ct.col.note': 'No hay cifras, métricas ni mapa de Colombia en este concepto; no se simulan datos.',
+      'ct.road.title': 'Hoja de ruta · Latinoamérica',
+      'ct.road.singleTitle': '{name} · hoja de ruta',
+      'ct.road.badge': 'Hoja de ruta',
+      'ct.road.desc': 'Sin datos cargados ni cifras. La expansión regional está planificada.',
+      'ct.road.singleDesc': 'País seleccionado en el mapa: <b>{name}</b>. Todos los países de hoja de ruta comparten estado: sin datos cargados ni cifras.',
+      'ct.road.list': ['México', 'Chile', 'Argentina', 'Brasil', 'Ecuador', 'Bolivia', 'Resto de Latinoamérica'],
+      'ct.road.status': 'Sin datos cargados',
+      'ct.road.note': 'Solo Perú tiene datos reales v29; Colombia está en integración. Ningún país de la hoja de ruta tiene cifras en este concepto.',
+
+      'av.kicker': 'Aviso · Concepto visual',
+      'av.title': 'Aviso de concepto',
+      'av.p1': 'Este sitio es un <b>concepto visual</b> elaborado para la fase de creación de empresas del Hackathon Latin SmartHealth 2026. No es una oferta comercial, no representa un servicio en producción y no constituye asesoría médica ni recomendación de política pública.',
+      'av.p2': 'Solo <b>Perú</b> cuenta con datos reales del piloto v29. Colombia está en integración y México, Chile, Argentina, Brasil, Ecuador, Bolivia y el resto de Latinoamérica están en hoja de ruta, sin cifras ni datos simulados.',
+      'av.p3': 'El modelo de negocio es una propuesta: no hay clientes, ingresos, convenios, alianzas ni financiamiento confirmados. El formulario de contacto es una demostración y no envía datos a ningún servidor.',
+      'av.p4': 'Los escenarios de recomendación son un cálculo mecánico del índice descriptivo; no son una predicción clínica validada ni una recomendación causal.',
+      'av.foot': 'Concepto visual · sin oferta comercial'
+    },
+    en: {
+      close: 'Close', cancel: 'Cancel', okBtn: 'Got it',
+      download: 'Download one-pager (PNG)', backForm: 'Back to form', copy: 'Copy summary',
+      evidenceFull: 'View full evidence', viewRoadmap: 'View LatAm roadmap', viewPeru: 'View Peru (real pilot)',
+      langSwitch: 'Switch language / Cambiar idioma',
+      toastCopied: 'Summary copied to the clipboard.', toastCopyFail: 'Could not copy automatically; please select the summary text.',
+      toastDownload: 'Download started: one-pager (PNG).',
+      'aria.peru': 'View coverage detail: Peru, real-data pilot v29',
+      'aria.colombia': 'View coverage detail: Colombia, in integration',
+      'aria.roadmap': 'View coverage detail: countries on the roadmap',
+      'aria.mapPeru': 'Peru: view coverage detail',
+      'aria.mapColombia': 'Colombia: view coverage detail',
+      'aria.latamMap': 'Stylized map of Latin America: Peru real pilot v29, Colombia in integration, rest of countries on the roadmap',
+      'aria.peruMap': 'Territorial risk map of Peru, December 2021, 25 departments with data',
+
+      'ev.kicker': 'Evidence · Peru Pilot v29',
+      'ev.title': 'Peru pilot evidence',
+      'ev.desc': 'Real data from the Peru pilot v29 (editorial cut v29). Only Peru has loaded data in this concept.',
+      'ev.notice': '<b>Only Peru has real data.</b> There are no figures for Colombia or the rest of Latin America; no data is simulated.',
+      'ev.secMetrics': 'Pilot factsheet · real data',
+      'ev.metrics': [
+        ['25', 'departments'], ['3 600', 'cells (25 dept × 144 months)'], ['2014–2025', 'base period'],
+        ['7', 'integrated indicators'], ['4', 'index components'], ['52,5 / 100', 'national composite index · Dec. 2021 (Medium)'],
+        ['8 of 25', 'territories on high alert (≥60) · Dec. 2021'], ['0,915', 'persistence AUC · 600 test cases'],
+        ['58,2 pts', 'territorial gap · Loreto 80,7 vs Moquegua 22,5']
+      ],
+      'ev.secVal': 'Persistence validation · 2021–2022',
+      'ev.thMetric': 'Metric', 'ev.thValue': 'Value',
+      'ev.valRows': [
+        ['Persistence AUC-ROC', '0,915'], ['Sensitivity', '0,954'], ['PPV (positive predictive value)', '0,931'],
+        ['Brier score', '0,077'], ['Test cases', '600'], ['Departments evaluated', '25']
+      ],
+      'ev.valNote': 'The 0,915 AUC corresponds to persistence as a temporal validation benchmark; in the pilot, environmental models do not outperform that benchmark. It is not a clinical prediction.',
+      'ev.secAlerts': 'Territories on high alert · index ≥ 60 · Dec. 2021',
+      'ev.alertNote': '8 of 25 departments. Territorial gap: 58,2 pts between Loreto (80,7) and Moquegua (22,5).',
+      'ev.secScen': 'Real mechanical scenarios · national · Dec. 2021 baseline (52,5)',
+      'ev.thScen': 'Scenario', 'ev.thIndex': 'Index', 'ev.thAlerts': 'Alerts ≥ 60',
+      'ev.scenRows': [
+        ['PM2.5 −20%', '52,5 → 50,2', '8 → 5'], ['Poverty −20%', '52,5 → 49,9', '8 → 6'],
+        ['Mortality −20%', '52,5 → 49,0', '8 → 4'], ['Combined 20/10/10', '52,5 → 47,2', '8 → 3']
+      ],
+      'ev.secComp': 'Index components · percentile 0–100 · Dec. 2021',
+      'ev.compNote': 'Mortality 68 · Poverty 50 · Piped water 46 · PM2.5 46. Largest component: Mortality 68.',
+      'ev.sources': 'Official sources of the Peru pilot: MINSA · SINADEF · INEI · OEFA · SENAMHI. No imputation.',
+      'ev.disclaimer': 'Scenarios are a mechanical calculation of the descriptive index: they are not a validated prediction or a causal policy recommendation.',
+      'ev.foot': 'Peru Pilot v29 · real data',
+
+      'dm.kicker': 'Contact · Demo form',
+      'dm.title': 'Request a demo',
+      'dm.desc': 'Tell us about your institution and what you would like to explore. This form is part of the visual concept.',
+      'dm.notice': '<b>Demo form:</b> nothing is sent to any server, no data is stored and no contact channel is configured.',
+      'dm.name': 'Full name', 'dm.namePh': 'Your name', 'dm.nameErr': 'Enter your name (at least 2 characters).',
+      'dm.inst': 'Institution or organization', 'dm.instPh': 'Ministry, insurer, university, NGO…', 'dm.instErr': 'Enter your institution or organization.',
+      'dm.email': 'Email address', 'dm.emailPh': 'name@institution.org', 'dm.emailErr': 'Enter your email address.', 'dm.emailFmt': 'Enter a valid email format (name@domain.com).',
+      'dm.country': 'Country', 'dm.countryPh': 'Select a country', 'dm.countryErr': 'Select a country.',
+      'dm.countries': ['Peru', 'Colombia', 'Mexico', 'Chile', 'Argentina', 'Brazil', 'Ecuador', 'Bolivia', 'Other Latin American country'],
+      'dm.msg': 'Message', 'dm.opt': '(optional)', 'dm.msgPh': 'What would you like to explore or ask?',
+      'dm.errSummary': 'Review the marked fields before continuing. This form does not send data.',
+      'dm.submit': 'Generate summary (does not send)', 'dm.foot': 'No real submission · no backend',
+
+      'ok.kicker': 'Demo form · no submission',
+      'ok.title': 'Nothing was sent: this is a demo',
+      'ok.bannerB': 'Your draft only exists on this screen',
+      'ok.bannerS': 'This form has no backend or contact channel configured. No email was sent and your message was not stored.',
+      'ok.summaryTitle': 'Your draft summary',
+      'ok.fName': 'Name', 'ok.fInst': 'Institution', 'ok.fEmail': 'Email', 'ok.fCountry': 'Country', 'ok.fMsg': 'Message', 'ok.fEmpty': '(no message)',
+      'ok.note': 'There is no made-up contact address and no server receiving this data. You can copy the summary or download the one-pager.',
+      'ok.foot': 'No real submission · local summary',
+
+      'ct.kicker': 'LatAm coverage · Current status',
+      'ct.peru.title': 'Peru · pilot with real data',
+      'ct.peru.badge': 'Real pilot v29',
+      'ct.peru.lead': 'The only country with real loaded data in this concept: <b>Peru pilot v29</b> (2014–2025, no imputation).',
+      'ct.peru.metrics': [
+        ['25', 'departments'], ['3 600', 'cells'], ['7', 'indicators'], ['4', 'components'],
+        ['52,5', 'index Dec. 2021'], ['8 of 25', 'high alert ≥ 60'], ['0,915', 'persistence AUC'], ['58,2 pts', 'territorial gap']
+      ],
+      'ct.peru.note': 'Official pilot sources: MINSA · SINADEF · INEI · OEFA · SENAMHI. Scenarios are a mechanical calculation of the descriptive index; not a clinical prediction or a causal recommendation.',
+      'ct.col.title': 'Colombia · in integration',
+      'ct.col.badge': 'In integration',
+      'ct.col.lead': 'Colombia is in integration. <b>No data loaded yet.</b>',
+      'ct.col.next': 'Next integration milestone',
+      'ct.col.steps': [
+        'Integrate official health and territory sources.',
+        'Standardize the data model and validate the index.',
+        'Publish indicators only once integration is complete.'
+      ],
+      'ct.col.note': 'There are no figures, metrics or map for Colombia in this concept; no data is simulated.',
+      'ct.road.title': 'Roadmap · Latin America',
+      'ct.road.singleTitle': '{name} · roadmap',
+      'ct.road.badge': 'Roadmap',
+      'ct.road.desc': 'No data or figures loaded. Regional expansion is planned.',
+      'ct.road.singleDesc': 'Country selected on the map: <b>{name}</b>. All roadmap countries share the same status: no data or figures loaded.',
+      'ct.road.list': ['Mexico', 'Chile', 'Argentina', 'Brazil', 'Ecuador', 'Bolivia', 'Rest of Latin America'],
+      'ct.road.status': 'No data loaded',
+      'ct.road.note': 'Only Peru has real data v29; Colombia is in integration. No roadmap country has figures in this concept.',
+
+      'av.kicker': 'Notice · Visual concept',
+      'av.title': 'Concept notice',
+      'av.p1': 'This site is a <b>visual concept</b> created for the company creation phase of the Latin SmartHealth Hackathon 2026. It is not a commercial offer, does not represent a service in production and does not constitute medical advice or public policy recommendations.',
+      'av.p2': 'Only <b>Peru</b> has real data from pilot v29. Colombia is in integration, and Mexico, Chile, Argentina, Brazil, Ecuador, Bolivia and the rest of Latin America are on the roadmap, with no figures or simulated data.',
+      'av.p3': 'The business model is a proposal: there are no confirmed clients, revenue, agreements, alliances or funding. The contact form is a demo and does not send data to any server.',
+      'av.p4': 'Recommendation scenarios are a mechanical calculation of the descriptive index; they are not a validated clinical prediction or a causal recommendation.',
+      'av.foot': 'Visual concept · not a commercial offer'
+    }
+  };
+
+  var ICON = {
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L20 6.5"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.6" r="1" fill="currentColor" stroke="none"/></svg>',
+    warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l9 16H3z"/><path d="M12 9.5v4"/><circle cx="12" cy="16.4" r=".9" fill="currentColor" stroke="none"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+  };
+
+  /* ---------- Estado ---------- */
+  var lang = 'es';
+  var modalRoot = document.getElementById('modalRoot');
+  var modalDialog = document.getElementById('modalDialog');
+  var modalBody = document.getElementById('modalBody');
+  var toastEl = document.getElementById('toast');
+  var modalOpen = false, modalKind = null, modalCtx = {}, modalLastFocus = null;
+  var currentActive = 'plataforma';
+  var ignoreScrollUntil = 0;
+  var toastTimer = null;
+  var CODES = ['pe', 'co', 'mx', 'cl', 'ar', 'br', 'ec', 'bo', 'other'];
+  var FIELD_IDS = { name: '#demoName', inst: '#demoInst', email: '#demoEmail', country: '#demoCountry', msg: '#demoMsg' };
+
+  function t(key, vars) {
+    var val = UI[lang] && UI[lang][key];
+    if (val == null) val = UI.es[key];
+    if (val == null) return key;
+    if (typeof val === 'string') {
+      if (!vars) return val;
+      return val.replace(/\{(\w+)\}/g, function (_, k) { return vars[k] != null ? vars[k] : ''; });
+    }
+    return val;
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  /* ---------- Traducción de nodos de texto de las vistas ---------- */
+  function specialEn(core) {
+    var m;
+    if ((m = core.match(/^(.*) — hoja de ruta \(sin datos cargados\)$/))) return (EN[m[1]] || m[1]) + ' — roadmap (no data loaded)';
+    if (core === 'Colombia — en integración (sin datos cargados)') return 'Colombia — in integration (no data loaded)';
+    if (core === 'Perú — piloto con datos reales v29') return 'Peru — pilot with real data v29';
+    if ((m = core.match(/^(.*) · ([\d.,]+) · Alerta alta \(≥60\)$/))) return (EN[m[1]] || m[1]) + ' · ' + m[2] + ' · High alert (≥60)';
+    if ((m = core.match(/^(.*) · ([\d.,]+) · Medio \(45–59\)$/))) return (EN[m[1]] || m[1]) + ' · ' + m[2] + ' · Medium (45–59)';
+    if ((m = core.match(/^(.*) · ([\d.,]+) · Bajo \(<45\)$/))) return (EN[m[1]] || m[1]) + ' · ' + m[2] + ' · Low (<45)';
+    return null;
+  }
+  function translateRoot(root, l) {
+    if (!root) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var n;
+    while ((n = walker.nextNode())) {
+      var p = n.parentNode;
+      if (!p) continue;
+      var pn = p.nodeName;
+      if (pn === 'SCRIPT' || pn === 'STYLE') continue;
+      if (n.__esOriginal == null) n.__esOriginal = n.nodeValue;
+      var orig = n.__esOriginal;
+      var m = orig.match(/^(\s*)([\s\S]*?)(\s*)$/);
+      if (!m) continue;
+      var core = m[2].replace(/\s+/g, ' ').trim();
+      if (!core) continue;
+      var out = core;
+      if (l === 'en') out = EN[core] || specialEn(core) || core;
+      var next = m[1] + out + m[3];
+      if (n.nodeValue !== next) n.nodeValue = next;
+    }
+  }
+  function applyLanguage(l) {
+    lang = l === 'en' ? 'en' : 'es';
+    document.documentElement.lang = lang;
+    ['view-main', 'view-header', 'view-startup', 'view-cover'].forEach(function (id) {
+      var root = document.getElementById(id);
+      if (root) translateRoot(root, lang);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.lang'), function (btn) {
+      Array.prototype.forEach.call(btn.querySelectorAll('span'), function (s) {
+        var isEs = s.textContent.trim().toUpperCase() === 'ES';
+        s.className = ((lang === 'es') === isEs) ? 'on' : 'off';
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.lang, [data-lang-toggle]'), function (btn) {
+      btn.setAttribute('aria-label', t('langSwitch'));
+      btn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('button[data-country]'), function (b) {
+      var c = b.getAttribute('data-country');
+      b.setAttribute('aria-label', t('aria.' + (c === 'roadmap' ? 'roadmap' : c)));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.latam-svg'), function (svg) { svg.setAttribute('aria-label', t('aria.latamMap')); });
+    Array.prototype.forEach.call(document.querySelectorAll('.peru-svg'), function (svg) { svg.setAttribute('aria-label', t('aria.peruMap')); });
+    Array.prototype.forEach.call(document.querySelectorAll('.latam-svg .lm-peru'), function (p) { p.setAttribute('aria-label', t('aria.mapPeru')); });
+    Array.prototype.forEach.call(document.querySelectorAll('.latam-svg .lm-colombia'), function (p) { p.setAttribute('aria-label', t('aria.mapColombia')); });
+    document.title = TITLES[lang];
+    if (modalOpen) renderModal();
+  }
+  function setLang(next) {
+    applyLanguage(next);
+    try { sessionStorage.setItem('lsh_lang', lang); } catch (e) {}
+    try { localStorage.setItem('lsh_lang', lang); } catch (e) {}
+    try {
+      var u = new URL(location.href);
+      if (lang === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+
+  /* ---------- Toast ---------- */
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+  }
+  function copyText(text, okMsg, failMsg) {
+    function done(ok) { showToast(ok ? okMsg : failMsg); }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus(); ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        done(!!ok);
+      } catch (e) { done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+    } else fallback();
+  }
+
+  /* ---------- Navegación y scroll ---------- */
+  function prefersReduced() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  function setActiveNav(id) {
+    currentActive = id;
+    Array.prototype.forEach.call(document.querySelectorAll('.nav-link'), function (a) {
+      var on = a.getAttribute('data-nav') === id;
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+  }
+  function goToSection(id, opts) {
+    opts = opts || {};
+    if (currentView !== 'main') {
+      location.href = location.pathname + '?vista=main' + (lang === 'en' ? '&lang=en' : '') + '#' + id;
+      return;
+    }
+    var el = document.getElementById(id);
+    if (!el) return;
+    ignoreScrollUntil = Date.now() + 900;
+    try { el.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'start' }); }
+    catch (e) { el.scrollIntoView(); }
+    try { history.replaceState(null, '', location.pathname + location.search + '#' + id); } catch (e) {}
+    if (opts.active !== false) setActiveNav(id);
+  }
+  window.addEventListener('scroll', function () {
+    if (currentView !== 'main' || modalOpen) return;
+    if (Date.now() < ignoreScrollUntil) return;
+    var doc = document.documentElement;
+    var y = window.pageYOffset || doc.scrollTop || 0;
+    var max = Math.max(0, doc.scrollHeight - window.innerHeight);
+    if (max > 8 && y >= max - 6) { if (currentActive !== 'contacto') setActiveNav('contacto'); return; }
+    if (y <= 6) { if (currentActive === 'contacto' || currentActive === 'evidencia' || currentActive === 'impacto') setActiveNav('plataforma'); return; }
+    var ev = document.getElementById('evidencia');
+    if (ev && y + window.innerHeight * 0.42 >= ev.offsetTop) {
+      if (currentActive !== 'evidencia' && currentActive !== 'impacto') setActiveNav('evidencia');
+    }
+  }, { passive: true });
+
+  /* ---------- Modales: apertura, cierre, foco ---------- */
+  function getFocusable(container) {
+    return Array.prototype.slice.call(container.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(function (el) {
+      return el.offsetParent !== null || el === document.activeElement;
+    });
+  }
+  function onKeydown(e) {
+    if (!modalOpen) return;
+    if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); closeModal(); return; }
+    if (e.key === 'Tab') {
+      var f = getFocusable(modalDialog);
+      if (!f.length) { e.preventDefault(); modalDialog.focus(); return; }
+      var first = f[0], last = f[f.length - 1], active = document.activeElement;
+      if (e.shiftKey) {
+        if (active === first || active === modalDialog || !modalDialog.contains(active)) { e.preventDefault(); last.focus(); }
+      } else if (active === last || !modalDialog.contains(active)) { e.preventDefault(); first.focus(); }
+    }
+  }
+  function clearHighlight() {
+    Array.prototype.forEach.call(document.querySelectorAll('.is-selected,.is-map-selected'), function (el) {
+      el.classList.remove('is-selected'); el.classList.remove('is-map-selected');
+    });
+  }
+  function highlightCountry(country, pathEl) {
+    clearHighlight();
+    if (!country) return;
+    var root = document.getElementById('view-' + currentView) || document;
+    Array.prototype.forEach.call(root.querySelectorAll('button[data-country="' + country + '"]'), function (b) { b.classList.add('is-selected'); });
+    if (country === 'peru') Array.prototype.forEach.call(root.querySelectorAll('.lm-peru'), function (p) { p.classList.add('is-map-selected'); });
+    if (country === 'colombia') Array.prototype.forEach.call(root.querySelectorAll('.lm-colombia'), function (p) { p.classList.add('is-map-selected'); });
+    if (country === 'roadmap' && !pathEl) Array.prototype.forEach.call(root.querySelectorAll('.lm-land path'), function (p) { p.classList.add('is-map-selected'); });
+    if (pathEl && pathEl.classList) pathEl.classList.add('is-map-selected');
+  }
+  function closeModal() {
+    if (!modalOpen) return;
+    modalOpen = false; modalKind = null; modalCtx = {};
+    modalRoot.classList.remove('is-open');
+    modalRoot.hidden = true;
+    document.documentElement.classList.remove('modal-open');
+    document.body.classList.remove('modal-open');
+    document.removeEventListener('keydown', onKeydown, true);
+    clearHighlight();
+    modalBody.innerHTML = '';
+    var prev = modalLastFocus;
+    modalLastFocus = null;
+    if (prev && document.contains(prev) && typeof prev.focus === 'function') {
+      try { prev.focus({ preventScroll: true }); } catch (e) { try { prev.focus(); } catch (e2) {} }
+    }
+  }
+  function openModal(kind, ctx, trigger) {
+    ctx = ctx || {};
+    if (!modalOpen) {
+      modalLastFocus = trigger || document.activeElement;
+      modalOpen = true;
+      modalRoot.hidden = false;
+      document.documentElement.classList.add('modal-open');
+      document.body.classList.add('modal-open');
+      requestAnimationFrame(function () { if (modalOpen) modalRoot.classList.add('is-open'); });
+      document.addEventListener('keydown', onKeydown, true);
+    }
+    modalKind = kind; modalCtx = ctx;
+    renderModal();
+    var target = modalBody.querySelector('[data-autofocus]') || modalBody.querySelector('.modal-x') || modalDialog;
+    if (target && target.focus) {
+      try { target.focus({ preventScroll: true }); } catch (e) { try { target.focus(); } catch (e2) {} }
+    }
+  }
+  function renderModal() {
+    if (!modalOpen) return;
+    var sizes = { evidencia: 'lg', demo: 'md', country: 'md', aviso: 'sm' };
+    modalDialog.setAttribute('data-size', sizes[modalKind] || 'md');
+    if (modalKind === 'evidencia') renderEvidence();
+    else if (modalKind === 'demo') renderDemo();
+    else if (modalKind === 'country') renderCountry();
+    else if (modalKind === 'aviso') renderNotice();
+    highlightCountry(modalKind === 'country' ? (modalCtx.country || null) : null, modalCtx.pathEl || null);
+  }
+  function modalHead(kicker, title, desc) {
+    return '<div class="m-head"><div class="m-head-txt">' +
+      '<div class="m-kicker">' + esc(kicker) + '</div>' +
+      '<h2 class="m-title" id="modalTitle">' + title + '</h2>' +
+      (desc ? '<p class="m-desc" id="modalDesc">' + desc + '</p>' : '<p class="m-desc" id="modalDesc" hidden></p>') +
+      '</div><button type="button" class="modal-x" data-modal-close aria-label="' + esc(t('close')) + '" title="' + esc(t('close')) + '">' + ICON.close + '</button></div>';
+  }
+  function modalFoot(left, actions) {
+    return '<div class="m-foot">' + (left ? '<div class="m-foot-l">' + esc(left) + '</div>' : '') + actions + '</div>';
+  }
+
+  /* ---------- Modal: evidencia real del piloto Perú ---------- */
+  function renderEvidence() {
+    var html = '';
+    t('ev.metrics').forEach(function (pair) {
+      html += '<div class="m-stat"><div class="v">' + esc(pair[0]) + '</div><div class="l">' + esc(pair[1]) + '</div></div>';
+    });
+    var valRows = '';
+    t('ev.valRows').forEach(function (r) {
+      valRows += '<tr><td>' + esc(r[0]) + '</td><td class="r">' + esc(r[1]) + '</td></tr>';
+    });
+    var scenRows = '';
+    t('ev.scenRows').forEach(function (r) {
+      scenRows += '<tr><td>' + esc(r[0]) + '</td><td class="r">' + esc(r[1]) + '</td><td class="r">' + esc(r[2]) + '</td></tr>';
+    });
+    modalBody.innerHTML = modalHead(t('ev.kicker'), esc(t('ev.title')), esc(t('ev.desc'))) +
+      '<div class="m-scroll">' +
+        '<div class="m-notice info">' + ICON.info + '<div>' + t('ev.notice') + '</div></div>' +
+        '<div class="m-sec">' + esc(t('ev.secMetrics')) + '</div>' +
+        '<div class="m-grid">' + html + '</div>' +
+        '<div class="m-sec">' + esc(t('ev.secVal')) + '</div>' +
+        '<table class="m-table"><thead><tr><th>' + esc(t('ev.thMetric')) + '</th><th style="text-align:right">' + esc(t('ev.thValue')) + '</th></tr></thead><tbody>' + valRows + '</tbody></table>' +
+        '<p class="m-note">' + esc(t('ev.valNote')) + '</p>' +
+        '<div class="m-sec">' + esc(t('ev.secAlerts')) + '</div>' +
+        '<p class="m-note" style="margin-top:0;color:#3E5068;font-size:10.6px">' + esc(t('ev.alertNote')) + '</p>' +
+        '<div class="m-sec">' + esc(t('ev.secScen')) + '</div>' +
+        '<table class="m-table"><thead><tr><th>' + esc(t('ev.thScen')) + '</th><th style="text-align:right">' + esc(t('ev.thIndex')) + '</th><th style="text-align:right">' + esc(t('ev.thAlerts')) + '</th></tr></thead><tbody>' + scenRows + '</tbody></table>' +
+        '<div class="m-sec">' + esc(t('ev.secComp')) + '</div>' +
+        '<p class="m-note" style="margin-top:0;color:#3E5068;font-size:10.6px">' + esc(t('ev.compNote')) + '</p>' +
+        '<div class="m-notice" style="margin-top:12px;margin-bottom:4px">' + ICON.warn + '<div>' + esc(t('ev.sources')) + ' ' + esc(t('ev.disclaimer')) + '</div></div>' +
+      '</div>' +
+      modalFoot(t('ev.foot'),
+        '<a class="m-btn m-btn-ghost" href="boceto_startup_latam_empresarial.png" download="Latin-SmartHealth-one-pager.png" data-download>' + ICON.download + esc(t('download')) + '</a>' +
+        '<button type="button" class="m-btn m-btn-primary" data-modal-close>' + esc(t('close')) + '</button>');
+  }
+
+  /* ---------- Modal: solicitar demo (formulario local, sin envío) ---------- */
+  function renderDemo() {
+    var pre = (modalCtx && modalCtx.prefill) || {};
+    var countries = t('dm.countries');
+    var opts = '<option value="">' + esc(t('dm.countryPh')) + '</option>';
+    CODES.forEach(function (code, i) {
+      opts += '<option value="' + code + '"' + (pre.code === code ? ' selected' : '') + '>' + esc(countries[i]) + '</option>';
+    });
+    modalBody.innerHTML = modalHead(t('dm.kicker'), esc(t('dm.title')), esc(t('dm.desc'))) +
+      '<div class="m-scroll">' +
+        '<div class="m-notice">' + ICON.warn + '<div>' + t('dm.notice') + '</div></div>' +
+        '<form id="demoForm" class="demo-form" novalidate autocomplete="off">' +
+          '<div class="form-err" id="demoFormErr" role="alert"></div>' +
+          '<div class="field"><label for="demoName">' + esc(t('dm.name')) + '<span class="req">*</span></label>' +
+            '<input id="demoName" name="name" type="text" maxlength="80" autocomplete="name" placeholder="' + esc(t('dm.namePh')) + '" value="' + esc(pre.name || '') + '" aria-describedby="err-name" data-autofocus>' +
+            '<div class="err" id="err-name" data-err="name"></div></div>' +
+          '<div class="field"><label for="demoInst">' + esc(t('dm.inst')) + '<span class="req">*</span></label>' +
+            '<input id="demoInst" name="inst" type="text" maxlength="120" autocomplete="organization" placeholder="' + esc(t('dm.instPh')) + '" value="' + esc(pre.inst || '') + '" aria-describedby="err-inst">' +
+            '<div class="err" id="err-inst" data-err="inst"></div></div>' +
+          '<div class="field"><label for="demoEmail">' + esc(t('dm.email')) + '<span class="req">*</span></label>' +
+            '<input id="demoEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="' + esc(t('dm.emailPh')) + '" value="' + esc(pre.email || '') + '" aria-describedby="err-email">' +
+            '<div class="err" id="err-email" data-err="email"></div></div>' +
+          '<div class="field"><label for="demoCountry">' + esc(t('dm.country')) + '<span class="req">*</span></label>' +
+            '<select id="demoCountry" name="country" aria-describedby="err-country">' + opts + '</select>' +
+            '<div class="err" id="err-country" data-err="country"></div></div>' +
+          '<div class="field full"><label for="demoMsg">' + esc(t('dm.msg')) + ' <span class="opt">' + esc(t('dm.opt')) + '</span></label>' +
+            '<textarea id="demoMsg" name="msg" rows="3" maxlength="600" placeholder="' + esc(t('dm.msgPh')) + '">' + esc(pre.msg || '') + '</textarea></div>' +
+        '</form>' +
+      '</div>' +
+      modalFoot(t('dm.foot'),
+        '<button type="button" class="m-btn m-btn-ghost" data-modal-close>' + esc(t('cancel')) + '</button>' +
+        '<button type="submit" form="demoForm" class="m-btn m-btn-primary">' + esc(t('dm.submit')) + '</button>');
+    var form = document.getElementById('demoForm');
+    if (!form) return;
+    form.addEventListener('submit', handleDemoSubmit);
+    form.addEventListener('input', function (ev) {
+      var n = ev.target && ev.target.name;
+      if (n && FIELD_IDS[n]) setFieldError(form, n, '');
+      var box = form.querySelector('#demoFormErr');
+      if (box) box.classList.remove('show');
+    });
+    form.addEventListener('change', function (ev) {
+      var n = ev.target && ev.target.name;
+      if (n && FIELD_IDS[n]) setFieldError(form, n, '');
+    });
+  }
+  function setFieldError(form, name, msg) {
+    var err = form.querySelector('[data-err="' + name + '"]');
+    var field = form.querySelector(FIELD_IDS[name]);
+    if (err) err.textContent = msg || '';
+    if (field) {
+      if (msg) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid');
+    }
+  }
+  function handleDemoSubmit(e) {
+    e.preventDefault();
+    var form = e.currentTarget;
+    var data = {
+      name: form.elements.name.value.trim(),
+      inst: form.elements.inst.value.trim(),
+      email: form.elements.email.value.trim(),
+      code: form.elements.country.value,
+      msg: form.elements.msg.value.trim()
+    };
+    var errors = {};
+    if (data.name.length < 2) errors.name = t('dm.nameErr');
+    if (data.inst.length < 2) errors.inst = t('dm.instErr');
+    if (!data.email) errors.email = t('dm.emailErr');
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) errors.email = t('dm.emailFmt');
+    if (!data.code) errors.country = t('dm.countryErr');
+    ['name', 'inst', 'email', 'country'].forEach(function (k) { setFieldError(form, k, errors[k] || ''); });
+    var box = form.querySelector('#demoFormErr');
+    var keys = Object.keys(errors);
+    if (keys.length) {
+      if (box) { box.textContent = t('dm.errSummary'); box.classList.add('show'); }
+      var firstKey = ['name', 'inst', 'email', 'country'].filter(function (k) { return errors[k]; })[0];
+      var firstEl = form.querySelector(FIELD_IDS[firstKey]);
+      if (firstEl) firstEl.focus();
+      return;
+    }
+    if (box) { box.textContent = ''; box.classList.remove('show'); }
+    modalCtx.draft = data;
+    renderDemoSuccess(data);
+    var primary = modalBody.querySelector('.m-btn-primary');
+    if (primary) { try { primary.focus({ preventScroll: true }); } catch (err) { primary.focus(); } }
+  }
+  function renderDemoSuccess(data) {
+    var countries = t('dm.countries');
+    var label = countries[CODES.indexOf(data.code)] || data.code;
+    var summary = t('ok.fName') + ': ' + data.name + '\n' +
+      t('ok.fInst') + ': ' + data.inst + '\n' +
+      t('ok.fEmail') + ': ' + data.email + '\n' +
+      t('ok.fCountry') + ': ' + label + '\n' +
+      t('ok.fMsg') + ': ' + (data.msg || t('ok.fEmpty'));
+    modalCtx.summaryText = summary;
+    modalBody.innerHTML = modalHead(t('ok.kicker'), esc(t('ok.title')), '') +
+      '<div class="m-scroll">' +
+        '<div class="ok-banner"><div class="ic">' + ICON.check + '</div><div><b>' + esc(t('ok.bannerB')) + '</b><span>' + esc(t('ok.bannerS')) + '</span></div></div>' +
+        '<div class="m-sec">' + esc(t('ok.summaryTitle')) + '</div>' +
+        '<pre class="ok-summary" id="demoSummary" tabindex="0">' + esc(summary) + '</pre>' +
+        '<div class="m-notice info" style="margin-top:11px;margin-bottom:4px">' + ICON.info + '<div>' + esc(t('ok.note')) + '</div></div>' +
+      '</div>' +
+      modalFoot('',
+        '<button type="button" class="m-btn m-btn-quiet" data-action="back-form">' + esc(t('backForm')) + '</button>' +
+        '<a class="m-btn m-btn-ghost" href="boceto_startup_latam_empresarial.png" download="Latin-SmartHealth-one-pager.png" data-download>' + ICON.download + esc(t('download')) + '</a>' +
+        '<button type="button" class="m-btn m-btn-primary" data-action="copy">' + ICON.copy + esc(t('copy')) + '</button>' +
+        '<button type="button" class="m-btn m-btn-quiet" data-modal-close>' + esc(t('close')) + '</button>');
+  }
+
+  /* ---------- Modal: detalle de cobertura por país ---------- */
+  function renderCountry() {
+    var c = modalCtx.country || 'roadmap';
+    var html, foot;
+    if (c === 'peru') {
+      var grid = '';
+      t('ct.peru.metrics').forEach(function (pair) {
+        grid += '<div class="m-stat"><div class="v">' + esc(pair[0]) + '</div><div class="l">' + esc(pair[1]) + '</div></div>';
+      });
+      html = modalHead(t('ct.kicker'), esc(t('ct.peru.title')), '') +
+        '<div class="m-scroll">' +
+          '<div class="ct-hero"><span class="ct-badge live"><i></i>' + esc(t('ct.peru.badge')) + '</span></div>' +
+          '<p class="ct-lead">' + t('ct.peru.lead') + '</p>' +
+          '<div class="m-grid cols4">' + grid + '</div>' +
+          '<div class="m-notice info" style="margin-bottom:4px">' + ICON.info + '<div>' + esc(t('ct.peru.note')) + '</div></div>' +
+        '</div>' +
+        modalFoot('',
+          '<a class="m-btn m-btn-ghost" href="boceto_startup_latam_empresarial.png" download="Latin-SmartHealth-one-pager.png" data-download>' + ICON.download + esc(t('download')) + '</a>' +
+          '<button type="button" class="m-btn m-btn-primary" data-action="open-evidence">' + esc(t('evidenceFull')) + '</button>');
+    } else if (c === 'colombia') {
+      var steps = '';
+      t('ct.col.steps').forEach(function (s) { steps += '<div class="ct-step">' + esc(s) + '</div>'; });
+      html = modalHead(t('ct.kicker'), esc(t('ct.col.title')), '') +
+        '<div class="m-scroll">' +
+          '<div class="ct-hero"><span class="ct-badge next"><i></i>' + esc(t('ct.col.badge')) + '</span></div>' +
+          '<p class="ct-lead">' + t('ct.col.lead') + '</p>' +
+          '<div class="m-sec" style="margin-top:2px">' + esc(t('ct.col.next')) + '</div>' +
+          '<div class="ct-steps">' + steps + '</div>' +
+          '<div class="m-notice info" style="margin-top:12px;margin-bottom:4px">' + ICON.info + '<div>' + esc(t('ct.col.note')) + '</div></div>' +
+        '</div>' +
+        modalFoot('',
+          '<button type="button" class="m-btn m-btn-ghost" data-action="open-roadmap">' + esc(t('viewRoadmap')) + '</button>' +
+          '<button type="button" class="m-btn m-btn-primary" data-modal-close>' + esc(t('okBtn')) + '</button>');
+    } else {
+      var nm = modalCtx.name || '';
+      if (lang === 'en' && nm) nm = EN[nm] || nm;
+      var single = !!nm;
+      var title = single ? t('ct.road.singleTitle', { name: esc(nm) }) : esc(t('ct.road.title'));
+      var lead = single ? t('ct.road.singleDesc', { name: esc(nm) }) : esc(t('ct.road.desc'));
+      var list = '';
+      t('ct.road.list').forEach(function (country) {
+        list += '<div class="ct-country">' + esc(country) + '<span>' + esc(t('ct.road.status')) + '</span></div>';
+      });
+      html = modalHead(t('ct.kicker'), title, '') +
+        '<div class="m-scroll">' +
+          '<div class="ct-hero"><span class="ct-badge road"><i></i>' + esc(t('ct.road.badge')) + '</span></div>' +
+          '<p class="ct-lead">' + lead + '</p>' +
+          '<div class="ct-list">' + list + '</div>' +
+          '<div class="m-notice info" style="margin-top:12px;margin-bottom:4px">' + ICON.info + '<div>' + esc(t('ct.road.note')) + '</div></div>' +
+        '</div>' +
+        modalFoot('',
+          '<button type="button" class="m-btn m-btn-ghost" data-action="open-peru">' + esc(t('viewPeru')) + '</button>' +
+          '<button type="button" class="m-btn m-btn-primary" data-modal-close>' + esc(t('okBtn')) + '</button>');
+    }
+    modalBody.innerHTML = html;
+  }
+
+  /* ---------- Modal: aviso de concepto ---------- */
+  function renderNotice() {
+    modalBody.innerHTML = modalHead(t('av.kicker'), esc(t('av.title')), '') +
+      '<div class="m-scroll">' +
+        '<div class="m-notice">' + ICON.warn + '<div>' + t('av.p1') + '</div></div>' +
+        '<p class="ct-lead">' + t('av.p2') + '</p>' +
+        '<p class="ct-lead">' + t('av.p3') + '</p>' +
+        '<p class="ct-lead" style="margin-bottom:4px">' + t('av.p4') + '</p>' +
+      '</div>' +
+      modalFoot(t('av.foot'),
+        '<button type="button" class="m-btn m-btn-ghost" data-action="open-evidence">' + esc(t('evidenceFull')) + '</button>' +
+        '<button type="button" class="m-btn m-btn-primary" data-modal-close>' + esc(t('okBtn')) + '</button>');
+  }
+
+  /* ---------- Delegación de eventos (clics) ---------- */
+  document.addEventListener('click', function (e) {
+    var el;
+    if (modalOpen && (el = e.target.closest && e.target.closest('[data-modal-close]'))) {
+      e.preventDefault(); closeModal(); return;
+    }
+    if (modalOpen && (el = e.target.closest && e.target.closest('[data-action]'))) {
+      var act = el.getAttribute('data-action');
+      if (act === 'copy') {
+        e.preventDefault();
+        copyText(modalCtx.summaryText || '', t('toastCopied'), t('toastCopyFail'));
+        return;
+      }
+      if (act === 'back-form') {
+        e.preventDefault();
+        var draft = (modalCtx && modalCtx.draft) || {};
+        openModal('demo', { prefill: draft }, null);
+        return;
+      }
+      if (act === 'open-evidence') { e.preventDefault(); openModal('evidencia', {}, null); return; }
+      if (act === 'open-roadmap') { e.preventDefault(); openModal('country', { country: 'roadmap' }, null); return; }
+      if (act === 'open-peru') { e.preventDefault(); openModal('country', { country: 'peru' }, null); return; }
+    }
+    if ((el = e.target.closest && e.target.closest('a[data-download]'))) {
+      showToast(t('toastDownload'));
+      return; /* no preventDefault: descarga real */
+    }
+    if ((el = e.target.closest && e.target.closest('a[data-nav], a[data-scroll], a[href^="#"]'))) {
+      var href = el.getAttribute('href') || '';
+      var id = el.getAttribute('data-nav') || el.getAttribute('data-scroll') || (href.charAt(0) === '#' ? href.slice(1) : '');
+      if (id) { e.preventDefault(); goToSection(id); return; }
+    }
+    if ((el = e.target.closest && e.target.closest('[data-open]'))) {
+      var kind = el.getAttribute('data-open');
+      if (kind === 'demo') { openModal('demo', {}, el); return; }
+      if (kind === 'evidencia' || kind === 'aviso') { openModal(kind, {}, el); return; }
+    }
+    if ((el = e.target.closest && e.target.closest('button[data-country]'))) {
+      openModal('country', { country: el.getAttribute('data-country') }, el);
+      return;
+    }
+  });
+
+  /* ---------- Mapa LatAm: paths clicables + teclado en Perú/Colombia ---------- */
+  function initMaps() {
+    Array.prototype.forEach.call(document.querySelectorAll('.latam-svg'), function (svg) {
+      svg.setAttribute('role', 'group');
+      var peru = svg.querySelector('.lm-peru');
+      var col = svg.querySelector('.lm-colombia');
+      if (peru) {
+        peru.setAttribute('tabindex', '0'); peru.setAttribute('role', 'button');
+        peru.addEventListener('click', function (e) { e.stopPropagation(); openModal('country', { country: 'peru', pathEl: peru }, peru); });
+        peru.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); openModal('country', { country: 'peru', pathEl: peru }, peru); }
+        });
+      }
+      if (col) {
+        col.setAttribute('tabindex', '0'); col.setAttribute('role', 'button');
+        col.addEventListener('click', function (e) { e.stopPropagation(); openModal('country', { country: 'colombia', pathEl: col }, col); });
+        col.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); openModal('country', { country: 'colombia', pathEl: col }, col); }
+        });
+      }
+      Array.prototype.forEach.call(svg.querySelectorAll('.lm-land path'), function (p) {
+        var titleEl = p.querySelector('title');
+        var nm = titleEl ? titleEl.textContent.split(' — ')[0].trim() : '';
+        if (nm) p.setAttribute('data-name', nm);
+        p.addEventListener('click', function (e) {
+          e.stopPropagation();
+          openModal('country', { country: 'roadmap', name: p.getAttribute('data-name') || '', pathEl: p }, p);
+        });
+      });
+    });
+  }
+
+  /* ---------- Init ---------- */
+  modalRoot = document.getElementById('modalRoot');
+  modalDialog = document.getElementById('modalDialog');
+  modalBody = document.getElementById('modalBody');
+  toastEl = document.getElementById('toast');
+  initMaps();
+
+  Array.prototype.forEach.call(document.querySelectorAll('.lang, [data-lang-toggle]'), function (btn) {
+    btn.addEventListener('click', function () { setLang(lang === 'es' ? 'en' : 'es'); });
+  });
+
+  var urlLang = params.get('lang');
+  var storedLang = null;
+  try { storedLang = localStorage.getItem('lsh_lang') || sessionStorage.getItem('lsh_lang'); } catch (e) {}
+  lang = (urlLang === 'en' || urlLang === 'es') ? urlLang : (storedLang === 'en' ? 'en' : 'es');
+  if (urlLang === 'en' || urlLang === 'es') {
+    try { localStorage.setItem('lsh_lang', lang); sessionStorage.setItem('lsh_lang', lang); } catch (e) {}
+  }
+  setActiveNav('plataforma');
+  applyLanguage(lang);
+
+  (function initialHash() {
+    var h = (location.hash || '').replace('#', '');
+    if (h && currentView === 'main' && document.getElementById(h)) {
+      setActiveNav(h);
+      setTimeout(function () {
+        var el = document.getElementById(h);
+        if (el) { try { el.scrollIntoView({ block: 'start' }); } catch (e) {} }
+      }, 0);
+    }
+  })();
 })();
+
 </script>
 </body>
 </html>
